@@ -1,0 +1,44 @@
+iqra · İkra – Sürüm 11 (18 Aralık 2026) · Türkçe · Deutsch · English · Русский
+
+Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
+
+Netlify'a yükleme
+  1. app.netlify.com'da sitenizi açın: Deploys sekmesi.
+  2. Zip'i açın; içindeki klasörün TAMAMINI (index.html'in bulunduğu klasörü) "Drag and drop your site output folder here" alanına sürükleyin.
+     (Zip dosyasının kendisini değil, açılmış klasörü sürükleyin.)
+  3. Yayın bitince adresi açın. İlk açılışta dil seçici çıkar; dil sonradan menüdeki "Dil · Sprache · Language · Язык" ile değişir.
+
+Sayfalar
+  index.html  Türkçe (Sürüm 8 metni, değişmedi)
+  de.html     Deutsch      en.html  English      ru.html  Русский
+  diller.html dört dilin karşılama sayfası (paylaşmak için: …/ikra/diller.html)
+  veri/       Türkçe veri;  veri/de, veri/en, veri/ru öteki diller
+
+Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, murattal stüdyo kaydı, minare yankılı master, 192 kbps)
+  "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.
+  Bütün sureler aynı stüdyo kaydından ve aynı minare yankısıyla; bütün sureler aynı ses yüksekliğinde.
+  Tilavet kaldığı ayetten ve saniyeden sürer; ana sayfadaki "Tilavete devam et" ve ayet menüsündeki "Buradan dinle" de kullanılabilir.
+  İnternetsiz: dinlenen her ayet telefonda saklanır. Ayarlar › Tilavet bölümünden bir sure, 30. cüz, bir sure aralığı ya da
+  tamamı indirilebilir; indirilenler iPhone'da da Android'de de internetsiz çalar.
+  Kayıtların yeri: önce App'in yanındaki audio_mnr/ klasörü (audio_mnr/001_001.mp3 … 114_006.mp3; besmele 001_001),
+  yoksa GitHub'daki iqra-ses-mnr1, -mnr2 … depoları. Minare yankısı yalnız bu kayıtlarda olduğu için ses klasörünü
+  (ya da depoları) yüklemek GEREKLİDİR; ikisine de ulaşılamazsa son çare olarak everyayah.com'daki yankısız kayıt çalınır
+  (telefona indirilmez).
+  Eski audio_arm, audio_ar klasörleri ve iqra-ses-arm1 … arm3, iqra-ses-ar1 … ar4 depoları artık kullanılmaz; silinebilir.
+  Telefona daha önce indirilmiş yankısız kayıtlar ilk açılışta silinir; yeniden indirilmesi gerekir.
+  Ayetler arasında 1 sn'lik yankı kuyruğu vardır (Ayarlar › Ayetler arası bekleme: 1, 2, 3 ya da 5 sn).
+  İndirme: inmeyen kayıt yeniden denenir; bağlantı koparsa bekler, yarıda kalırsa uygulama açılınca ya da internet gelince
+  kaldığı yerden kendiliğinden sürer; indirme sürerken ekran açık kalır.
+
+GitHub Pages (site başına 1 GB sınırı olduğu için ses ayrı depolarda)
+  Aynı GitHub hesabında açık (public) depolar:
+    ikra            bu klasörün içindekiler (index.html deponun kökünde)
+    iqra-ses-mnr1   içinde audio_mnr/ klasörü: sure 1–6
+    iqra-ses-mnr2   içinde audio_mnr/ klasörü: sure 7–18
+    iqra-ses-mnr3   içinde audio_mnr/ klasörü: sure 19–38
+    iqra-ses-mnr4   içinde audio_mnr/ klasörü: sure 39–114
+  Her depoda Settings › Pages › Branch: main, / (root) › Save.
+  Adres: https://KULLANICI-ADI.github.io/ikra/ ; uygulama sesi ../iqra-ses-mnrN/audio_mnr/ yolundan kendisi bulur.
+
+Çevrimdışı
+  Uygulama telefona eklenince (Ana Ekrana Ekle) seçili dilin bütün sureleri arka planda cihaza kaydedilir.
