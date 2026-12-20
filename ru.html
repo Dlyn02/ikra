@@ -725,7 +725,7 @@ body.yukl::after { content: ''; position: fixed; top: 0; left: 0; right: 0; heig
 .tilara span { color: var(--muted); }
 #til-durum { min-height: 1.3em; }
 .seg.eqh { grid-template-columns: repeat(4, 1fr); }
-.tileq { display: grid; grid-template-columns: 4.5em 1fr 4.2em; align-items: center; gap: 10px; margin: 4px 0; min-height: 44px; }
+.tileq { display: grid; grid-template-columns: 5.2em 1fr 4.2em; align-items: center; gap: 10px; margin: 4px 0; min-height: 44px; }
 .tileq span { font-weight: 600; }
 .tileq input { width: 100%; accent-color: var(--accent); min-height: 32px; }
 .tileq output { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -870,7 +870,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "13", "yapim": "20 декабря 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 6, 9, 13, 16, 18, 20, 23, 25, 28, 30, 33, 36, 39, 43, 46, 49, 52, 55, 57, 59, 61, 63, 66, 68, 70, 73, 75, 77, 79, 82, 84, 86, 88, 90, 92, 94, 96, 99, 102, 104, 106, 108, 111, 114, 117, 119, 123, 127, 128, 130, 132, 135, 138, 142, 146, 151, 156, 160, 164, 168, 170, 173, 177, 181, 184, 189, 193, 197, 203, 208, 215, 220, 225, 230, 235, 240, 245, 252, 263, 272, 278, 284, 291, 298, 304, 310, 315, 323, 331, 341, 351, 364, 376, 391], "studio": true, "ses": ["audio_mcv", "../iqra-ses-mnr1/audio_mcv"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcv", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
+const B = {"surum": "14", "yapim": "20 декабря 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 6, 9, 13, 16, 18, 20, 23, 25, 28, 30, 33, 36, 39, 43, 46, 49, 52, 55, 57, 59, 61, 63, 66, 68, 70, 73, 75, 77, 79, 82, 84, 86, 88, 90, 92, 94, 96, 99, 102, 104, 106, 108, 111, 114, 117, 119, 123, 127, 128, 130, 132, 135, 138, 142, 146, 151, 156, 160, 164, 168, 170, 173, 177, 181, 184, 189, 193, 197, 203, 208, 215, 220, 225, 230, 235, 240, 245, 252, 263, 272, 278, 284, 291, 298, 304, 310, 315, 323, 331, 341, 351, 364, 376, 391], "studio": true, "ses": ["audio_mcs", "../iqra-ses-mnr1/audio_mcs"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcs", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -908,7 +908,7 @@ function ruN(n, a, b, c) { n = Math.abs(n) % 100; const m = n % 10; if (n > 10 &
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 document.documentElement.lang = 'ru';
 /* Tarayıcının yerel deposu: her okuma ve yazma korumalıdır (gizli pencere, kapalı site verisi) */
-const ORTAK_K = new Set(['hol-fs', 'hol-theme', 'hol-hiz', 'hol-ton', 'hol-ios-ses', 'hol-gorus-taslak', 'hol-gorus-tur', 'hol-yon-gorulen', 'hol-tilavet', 'hol-ara', 'hol-til-is', 'hol-eq']);
+const ORTAK_K = new Set(['hol-fs', 'hol-theme', 'hol-hiz', 'hol-ton', 'hol-ios-ses', 'hol-gorus-taslak', 'hol-gorus-tur', 'hol-yon-gorulen', 'hol-tilavet', 'hol-ara', 'hol-til-is', 'hol-eq', 'hol-sicak']);
 const SK = k => ORTAK_K.has(k) ? k : String(k).replace(/^hol-/, 'hol-ru-');
 const store = { get(k) { try { return localStorage.getItem(SK(k)); } catch (e) { return null; } },
                 set(k, v) { try { localStorage.setItem(SK(k), v); } catch (e) {} },
@@ -2415,7 +2415,7 @@ function sesHatasi(kod, varsayilan) {
    Uygulama klasöründe audio_ru/SSS_VVV.mp3 kayıtları varsa ayetler (ve besmele) bu kayıtlardan çalınır;
    açıklamalar ve kayıt bulunmayan yerler cihazın sesiyle okunur. Klasör yoksa her şey cihaz sesiyle sürer. */
 const STUDIO_AD = "Абдул-Басит Абдус-Самад";
-const TIL = {"ad": "Абдул-Басит Абдус-Самад", "hiz": "Скорость чтения", "okuyan": "Чтец: Абдул-Басит Абдус-Самад (муджаввад)", "not_": "Кнопка прослушивания воспроизводит арабскую декламацию суры аят за аятом; перевод звучащего аята выделяется. Прослушанные аяты сохраняются на устройстве и затем звучат и без интернета; суру или всё целиком можно скачать ниже.", "ios": "В беззвучном режиме iPhone и iPad звук может не воспроизводиться; в этом случае выключите его.", "yok": "Запись этого аята не сохранена на устройстве. Подключитесь к интернету или скачайте суру в разделе «Настройки › Декламация».", "eq": "Звук", "eq_bas": "Басы", "eq_orta": "Голос", "eq_tiz": "Высокие", "eq_duz": "Ровно", "eq_sicak": "Тёплый", "eq_net": "Чёткий", "eq_derin": "Глубокий", "eq_not": "Настройка применяется на устройстве к каждой записи, в том числе на экране блокировки.", "devam_ind": "Загрузка продолжается с места остановки.", "bekliyor": "Загрузка ждёт: нет подключения к интернету.", "yarim": "Загрузка прервалась; она продолжится сама, когда появится подключение.", "acik_tut": "Не закрывайте приложение до конца загрузки; экран не погаснет.", "eksik": "осталось загрузить аятов: {n}", "ara": "Пауза между аятами", "ara_yok": "Нет", "sn": "с", "baslik": "Декламация: слушать без интернета", "bu_sure": "Скачать эту суру", "cuz30": "30-й джуз (суры 78–114)", "tumu": "Скачать всё (около 3,1 ГБ)", "aralik": "Суры с – по", "indir_k": "Скачать", "iptal": "Остановить загрузку", "sil": "Удалить загруженное", "tumu_soru": "Вся декламация занимает около 3,1 ГБ, загрузка займёт много времени; лучше скачивать по Wi-Fi. Начать?", "sil_soru": "Удалить с устройства все загруженные записи декламации?", "kayitli": "На устройстве: аятов — {n}", "mb": "МБ", "bitti": "Загрузка завершена; эти записи звучат и без интернета.", "hata": "Некоторые записи не загрузились; попробуйте ещё раз.", "durdu": "Загрузка остановлена.", "zaten": "Загрузка уже идёт.", "zaten_var": "Эти записи уже есть на устройстве.", "cevrimdisi": "Для загрузки нужно подключение к интернету.", "alan_yok": "На устройстве нет места; загрузка остановлена.", "sure_kayitli": "Декламация суры «{ad}» сохранена на устройстве.", "sil_k": "Удалить", "silindi": "Удалено.", "devam": "Продолжить декламацию", "hatim": "Чтение всего Корана завершено.", "basla_lbl": "Начать отсюда (сура : аят)", "basla": "Начать", "sure": "Сура", "ayet": "Аят", "ind_tam": "Сохранено", "dokun": "Чтобы продолжить, нажмите кнопку воспроизведения.", "konum": "Позиция декламации"};
+const TIL = {"ad": "Абдул-Басит Абдус-Самад", "hiz": "Скорость чтения", "okuyan": "Чтец: Абдул-Басит Абдус-Самад (муджаввад)", "not_": "Кнопка прослушивания воспроизводит арабскую декламацию суры аят за аятом; перевод звучащего аята выделяется. Прослушанные аяты сохраняются на устройстве и затем звучат и без интернета; суру или всё целиком можно скачать ниже.", "ios": "В беззвучном режиме iPhone и iPad звук может не воспроизводиться; в этом случае выключите его.", "yok": "Запись этого аята не сохранена на устройстве. Подключитесь к интернету или скачайте суру в разделе «Настройки › Декламация».", "eq": "Звук", "eq_bas": "Басы", "eq_orta": "Голос", "eq_tiz": "Высокие", "eq_duz": "Ровно", "eq_sicak": "Тёплый", "eq_net": "Чёткий", "eq_derin": "Глубокий", "eq_not": "Настройка применяется на устройстве к каждой записи, в том числе на экране блокировки.", "sicaklik": "Теплота", "sicaklik_not": "Теплота 0 — собственное звучание записи; к плюсу звук становится теплее и мягче, к минусу — прохладнее и ярче.", "devam_ind": "Загрузка продолжается с места остановки.", "bekliyor": "Загрузка ждёт: нет подключения к интернету.", "yarim": "Загрузка прервалась; она продолжится сама, когда появится подключение.", "acik_tut": "Не закрывайте приложение до конца загрузки; экран не погаснет.", "eksik": "осталось загрузить аятов: {n}", "ara": "Пауза между аятами", "ara_yok": "Нет", "sn": "с", "baslik": "Декламация: слушать без интернета", "bu_sure": "Скачать эту суру", "cuz30": "30-й джуз (суры 78–114)", "tumu": "Скачать всё (около 3,2 ГБ)", "aralik": "Суры с – по", "indir_k": "Скачать", "iptal": "Остановить загрузку", "sil": "Удалить загруженное", "tumu_soru": "Вся декламация занимает около 3,2 ГБ, загрузка займёт много времени; лучше скачивать по Wi-Fi. Начать?", "sil_soru": "Удалить с устройства все загруженные записи декламации?", "kayitli": "На устройстве: аятов — {n}", "mb": "МБ", "bitti": "Загрузка завершена; эти записи звучат и без интернета.", "hata": "Некоторые записи не загрузились; попробуйте ещё раз.", "durdu": "Загрузка остановлена.", "zaten": "Загрузка уже идёт.", "zaten_var": "Эти записи уже есть на устройстве.", "cevrimdisi": "Для загрузки нужно подключение к интернету.", "alan_yok": "На устройстве нет места; загрузка остановлена.", "sure_kayitli": "Декламация суры «{ad}» сохранена на устройстве.", "sil_k": "Удалить", "silindi": "Удалено.", "devam": "Продолжить декламацию", "hatim": "Чтение всего Корана завершено.", "basla_lbl": "Начать отсюда (сура : аят)", "basla": "Начать", "sure": "Сура", "ayet": "Аят", "ind_tam": "Сохранено", "dokun": "Чтобы продолжить, нажмите кнопку воспроизведения.", "konum": "Позиция декламации"};
 const STUDIO_UYMAZ = new Set([]);
 const STUDIO = { var: false, yoklandi: false, a: null, t: 0, hata: 0, kok: '' };
 /* Sürüm 9.2: kayıtlar önce App'in yanında (audio_xx), yoksa aynı GitHub hesabındaki ses deposunda (../iqra-ses-xx/audio_xx) aranır */
@@ -3228,7 +3228,7 @@ if (B.pwa && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)
 /* ================= Tilavet (Sürüm 9.8): internetsiz dinleme, kaldığı saniyeden sürme, indirme =================
    Kayıtlar telefonda (IndexedDB: iqra-tilavet) saklanır ve Blob adresiyle çalınır; iPhone'da da internetsiz çalar.
    Kaynak sırası: telefondaki kayıt → App'in yanındaki audio_mnr (ya da iqra-ses-mnrN depoları) → everyayah.com.
-   Sürüm 12: kayıtlar mücevved master (audio_mcv; başı ve sonu temizlenmiş, ses yüksekliği eşit). everyayah'taki ham mücevved
+   Sürüm 12: kayıtlar mücevved master (başı ve sonu temizlenmiş, ses yüksekliği eşit); Sürüm 14: tok ve sıcak (audio_mcs). everyayah'taki ham mücevved
    yalnız son çare: telefona yazılmaz (TIL_HAM). */
 const TIL_EA = 'https://everyayah.com/data/Abdul_Basit_Mujawwad_128kbps/';
 const TIL_VAR = new Set(), TIL_UCUS = new Map(), TIL_HAM = new Set();
@@ -3238,7 +3238,7 @@ const IC_IND = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4v
 function tdb() {
   return TIL_DB || (TIL_DB = new Promise((ok, no) => {
     try {
-      const r = indexedDB.open('iqra-tilavet-c', 1);
+      const r = indexedDB.open('iqra-tilavet-s', 1);
       r.onupgradeneeded = () => { try { r.result.createObjectStore('k'); } catch (e) {} };
       r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked'));
     } catch (e) { no(e); }
@@ -3272,7 +3272,7 @@ function tilIndir1(k, sinyal) {
   const p = (async () => {
     if (sinyal) await tilYokBekle();
     const l = tilKaynaklar(k, !!sinyal);
-    if (!l.length) TIL_SON_HATA = 'mcv yok';
+    if (!l.length) TIL_SON_HATA = 'mcs yok';
     for (let i = 0; i < l.length; i++) {
       try {
         const r = await fetch(l[i], sinyal ? { signal: sinyal } : {});
@@ -3298,6 +3298,10 @@ const tilBlob0 = buf => URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg'
 const EQ_HAZIR = { duz: [0, 0, 0], sicak: [4, -1, -2], net: [-2, 3, 3], derin: [6, 0, 1] };
 function eqOku() { try { const v = JSON.parse(store.get('hol-eq') || 'null'); if (Array.isArray(v) && v.length === 3) return v.map(x => Math.max(-6, Math.min(6, Math.round(+x) || 0))); } catch (e) {} return [0, 0, 0]; }
 const eqDuz = g => g.every(x => !x);
+/* Sürüm 14: sıcaklık −5…+5 (hol-sicak, beş dilde ortak). 0 = master; her adım 290 Hz altına +0,4 dB, 2,25 kHz üstüne −0,4 dB:
+   +5 dinlenen "sımsıcak" örneğe, −5 ilk sıcak örneğe denk düşer (ölçülen farka 0,1 dB içinde uyar). */
+const SICAK_ADIM = 0.4;
+function sicakOku() { const n = Math.round(+store.get('hol-sicak')); return isNaN(n) ? 0 : Math.max(-5, Math.min(5, n)); }
 function eqWav(ab, tepe) {
   const n = ab.length, c = ab.numberOfChannels, ch = [], k = tepe > 0.97 ? 0.97 / tepe : 1;
   for (let i = 0; i < c; i++) ch.push(ab.getChannelData(i));
@@ -3308,25 +3312,23 @@ function eqWav(ab, tepe) {
   for (let i = 0; i < n; i++) for (let j = 0; j < c; j++) { const x = Math.max(-1, Math.min(1, ch[j][i] * k)); v.setInt16(o, x < 0 ? x * 32768 : x * 32767, true); o += 2; }
   return v.buffer;
 }
-async function eqIsle(buf, g) {
+async function eqIsle(buf, g, sc) {
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OAC) return null;
   const dc = new OAC(2, 44100, 44100);
   const ab = await new Promise((ok, no) => { try { const p = dc.decodeAudioData(buf.slice(0), ok, no); if (p && p.then) p.then(ok, no); } catch (e) { no(e); } });
   const oc = new OAC(ab.numberOfChannels, ab.length, ab.sampleRate);
   const src = oc.createBufferSource(); src.buffer = ab; let son = src;
-  [['lowshelf', 120], ['peaking', 2500], ['highshelf', 8000]].forEach(([tur, f], i) => {
-    if (!g[i]) return;
-    const b = oc.createBiquadFilter(); b.type = tur; b.frequency.value = f; if (tur === 'peaking') b.Q.value = 0.9; b.gain.value = g[i];
-    son.connect(b); son = b;
-  });
+  const sz = (tur, f, kaz) => { const b = oc.createBiquadFilter(); b.type = tur; b.frequency.value = f; if (tur === 'peaking') b.Q.value = 0.9; b.gain.value = kaz; son.connect(b); son = b; };
+  if (sc) { sz('lowshelf', 290, sc * SICAK_ADIM); sz('highshelf', 2250, -sc * SICAK_ADIM); }
+  [['lowshelf', 120], ['peaking', 2500], ['highshelf', 8000]].forEach(([tur, f], i) => { if (g[i]) sz(tur, f, g[i]); });
   son.connect(oc.destination); src.start(0);
   const r = await new Promise((ok, no) => { oc.oncomplete = e => ok(e.renderedBuffer); try { const p = oc.startRendering(); if (p && p.then) p.then(ok, no); } catch (e) { no(e); } });
   let tepe = 0; for (let j = 0; j < r.numberOfChannels; j++) { const x = r.getChannelData(j); for (let i = 0; i < x.length; i += 4) { const a = x[i] < 0 ? -x[i] : x[i]; if (a > tepe) tepe = a; } }
   return eqWav(r, tepe);
 }
 async function tilBlobEq(buf) {
-  const g = eqOku();
-  if (!eqDuz(g)) { try { const w = await eqIsle(buf, g); if (w) return URL.createObjectURL(new Blob([w], { type: 'audio/wav' })); } catch (e) {} }
+  const g = eqOku(), sc = sicakOku();
+  if (!eqDuz(g) || sc) { try { const w = await eqIsle(buf, g, sc); if (w) return URL.createObjectURL(new Blob([w], { type: 'audio/wav' })); } catch (e) {} }
   return tilBlob0(buf);
 }
 const tilBlob = buf => tilBlobEq(buf);
@@ -3533,17 +3535,22 @@ function tilAyarHtml() {
     `<p class="setlbl">${esc(TIL.basla_lbl)}</p><div class="tilara">${sayi('til-s', s0, 114, TIL.sure)}<span>:</span>${sayi('til-v', 1, 286, TIL.ayet)}<button type="button" data-til="basla">${esc(TIL.basla)}</button></div>`;
 }
 const eqYaz = x => (x > 0 ? '+' : x < 0 ? '\u2212' : '') + Math.abs(x) + ' dB';
+const scYaz = x => (x > 0 ? '+' : x < 0 ? '\u2212' : '') + Math.abs(x);
+/* hazır tonlar yalnız bas/ses/tiz'i değiştirir; "Düz" sıcaklığı da 0'a döndürür */
+const eqCur = (g, sc) => Object.keys(EQ_HAZIR).find(h => EQ_HAZIR[h].every((x, i) => x === g[i]) && (h !== 'duz' || !sc)) || '';
 function eqAyarHtml() {
-  const g = eqOku(), cur = Object.keys(EQ_HAZIR).find(h => EQ_HAZIR[h].every((x, i) => x === g[i])) || '';
+  const g = eqOku(), sc = sicakOku(), cur = eqCur(g, sc);
   const hb = h => `<button type="button" data-eqh="${h}" aria-pressed="${h === cur}">${esc(TIL['eq_' + h])}</button>`;
   const sat = (i, ad) => `<label class="tileq"><span>${esc(ad)}</span><input type="range" id="eq-${i}" min="-6" max="6" step="1" value="${g[i]}" aria-label="${esc(ad)}"><output id="eq-${i}-d">${eqYaz(g[i])}</output></label>`;
-  return `<p class="setlbl">${esc(TIL.eq)}</p><div class="seg eqh">${Object.keys(EQ_HAZIR).map(hb).join('')}</div>` +
+  const sct = `<label class="tileq tilsc"><span>${esc(TIL.sicaklik)}</span><input type="range" id="eq-s" min="-5" max="5" step="1" value="${sc}" aria-label="${esc(TIL.sicaklik)}"><output id="eq-s-d">${scYaz(sc)}</output></label>`;
+  return `<p class="setlbl">${esc(TIL.eq)}</p>` + sct + `<p class="ctx">${esc(TIL.sicaklik_not)}</p><div class="seg eqh">${Object.keys(EQ_HAZIR).map(hb).join('')}</div>` +
     sat(0, TIL.eq_bas) + sat(1, TIL.eq_orta) + sat(2, TIL.eq_tiz) + `<p class="ctx">${esc(TIL.eq_not)}</p>`;
 }
 function eqGoster() {
-  const g = eqOku(), cur = Object.keys(EQ_HAZIR).find(h => EQ_HAZIR[h].every((x, i) => x === g[i])) || '';
+  const g = eqOku(), sc = sicakOku(), cur = eqCur(g, sc);
   document.querySelectorAll('[data-eqh]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.eqh === cur)));
   g.forEach((x, i) => { const r = $('#eq-' + i), o = $('#eq-' + i + '-d'); if (r && +r.value !== x) r.value = x; if (o) o.textContent = eqYaz(x); });
+  const r = $('#eq-s'), o = $('#eq-s-d'); if (r && +r.value !== sc) r.value = sc; if (o) o.textContent = scYaz(sc);
 }
 let EQ_T = 0;
 function eqUygula() {
@@ -3558,14 +3565,18 @@ function eqUygula() {
 document.addEventListener('click', ev => {
   const t = ev.target.closest && ev.target.closest('[data-eqh]'); if (!t) return;
   ev.preventDefault(); ev.stopPropagation();
-  store.set('hol-eq', JSON.stringify(EQ_HAZIR[t.dataset.eqh] || [0, 0, 0])); eqGoster(); eqUygula();
+  store.set('hol-eq', JSON.stringify(EQ_HAZIR[t.dataset.eqh] || [0, 0, 0]));
+  if (t.dataset.eqh === 'duz') store.set('hol-sicak', '0');
+  eqGoster(); eqUygula();
 }, true);
 document.addEventListener('input', ev => {
-  const t = ev.target; if (!t || !/^eq-[0-2]$/.test(t.id)) return;
+  const t = ev.target; if (!t) return;
+  if (t.id === 'eq-s') { store.set('hol-sicak', String(Math.max(-5, Math.min(5, Math.round(+t.value) || 0)))); eqGoster(); return; }
+  if (!/^eq-[0-2]$/.test(t.id)) return;
   const g = eqOku(); g[+t.id.slice(3)] = Math.max(-6, Math.min(6, Math.round(+t.value) || 0));
   store.set('hol-eq', JSON.stringify(g)); eqGoster();
 });
-document.addEventListener('change', ev => { const t = ev.target; if (t && /^eq-[0-2]$/.test(t.id)) eqUygula(); });
+document.addEventListener('change', ev => { const t = ev.target; if (t && /^eq-([0-2]|s)$/.test(t.id)) eqUygula(); });
 const tilSayi = (id, a, b) => { const n = parseInt(($(id) || {}).value, 10); return Math.max(a, Math.min(b, isNaN(n) ? a : n)); };
 document.addEventListener('click', ev => {
   const t = ev.target.closest && ev.target.closest('#btn-tilk, [data-til], #til-bar'); if (!t) return;
@@ -3587,8 +3598,8 @@ document.addEventListener('click', ev => {
 }, true);
 addEventListener('pagehide', () => { if (PL && PL.studio && !PL.bitti) tilKaydet(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && PL && PL.studio && !PL.bitti) tilKaydet(); });
-/* Sürüm 12: temizlenmiş mücevved kayıtlara geçildi; eski kayıtlar (iqra-tilavet: ham mücevved, -m: murattal, -y: minare) telefondan silinir */
-if (B.studio) { try { ['iqra-tilavet', 'iqra-tilavet-m', 'iqra-tilavet-y'].forEach(n => indexedDB.deleteDatabase(n)); } catch (e) {} setTimeout(() => tilVarYukle().then(() => tilDevamKur(2500)), 400);
+/* Sürüm 14: tok ve sıcak mücevved kayıtlara geçildi; eski kayıtlar (iqra-tilavet: ham mücevved, -m: murattal, -y: minare, -c: Sürüm 12 mücevved) telefondan silinir */
+if (B.studio) { try { ['iqra-tilavet', 'iqra-tilavet-m', 'iqra-tilavet-y', 'iqra-tilavet-c'].forEach(n => indexedDB.deleteDatabase(n)); } catch (e) {} setTimeout(() => tilVarYukle().then(() => tilDevamKur(2500)), 400);
   addEventListener('online', () => tilDevamKur(1500));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tilDevamKur(1500); }); }
 
