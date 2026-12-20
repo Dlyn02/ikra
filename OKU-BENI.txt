@@ -10,7 +10,7 @@ Netlify'a yükleme
 
 Sayfalar
   index.html  Türkçe
-  de.html     Deutsch      en.html  English      ru.html  Русский      fr.html  Français      fr.html  Français
+  de.html     Deutsch      en.html  English      ru.html  Русский      fr.html  Français
   diller.html beş dilin karşılama sayfası (paylaşmak için: …/ikra/diller.html)
   veri/       Türkçe veri;  veri/de, veri/en, veri/ru, veri/fr öteki diller
 
@@ -18,8 +18,9 @@ Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvam
   "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.
   Kayıtların başında kalan önceki ayet yankısı temizlendi, sonraki ayet kırıntısı kesildi; bütün sureler aynı ses yüksekliğinde.
   Sürüm 14: ses tok ve sıcak: her surenin ses rengi okuyucunun en dolgun, salon yankısı zengin kayıtlarına yaklaştırıldı, uğultu ve
-  hışırtı temizlendi, ses yoğunlaştı; yankısı az, kuru kalan kayıtlara hafif bir salon havası verildi.
-  Ses ayarı: Ayarlar › Ses ayarı (Bas, Ses, Tiz; hazır tonlar Düz, Sıcak, Net, Derin); telefonda her kayda uygulanır.
+  hışırtı temizlendi; doğal dinamiği korundu (sıkıştırma yok); yankısı az, kuru kalan kayıtlara hafif bir salon havası verildi.
+  Ses ayarı: Ayarlar › Ses ayarı (Sıcaklık −5…+5, 0 kaydın kendi tonu; Bas, Ses, Tiz; hazır tonlar Düz, Sıcak, Net, Derin);
+  telefonda her kayda uygulanır.
   Tilavet kaldığı ayetten ve saniyeden sürer; ana sayfadaki "Tilavete devam et" ve ayet menüsündeki "Buradan dinle" de kullanılabilir.
   İnternetsiz: dinlenen her ayet telefonda saklanır. Ayarlar › Tilavet bölümünden bir sure, 30. cüz, bir sure aralığı ya da
   tamamı indirilebilir; indirilenler iPhone'da da Android'de de internetsiz çalar.
