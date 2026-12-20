@@ -772,7 +772,7 @@ body.yukl::after { content: ''; position: fixed; top: 0; left: 0; right: 0; heig
     <hr class="dsep">
     <button class="ditem" type="button" data-menu="sureler"><span class="dic" data-ic="kitap"></span><span>Список сур</span></button>
     <button class="ditem" type="button" data-menu="onsoz"><span class="dic amber" data-ic="kitap"></span><span>Предисловие</span></button>
-    <button class="ditem" type="button" data-menu="dil"><span class="dic" data-ic="dunya"></span><span>Dil · Sprache · Language · Язык</span></button>
+    <button class="ditem" type="button" data-menu="dil"><span class="dic" data-ic="dunya"></span><span>Dil · Sprache · Language · Язык · Langue</span></button>
     <button class="ditem" type="button" data-menu="notlar"><span class="dic coral" data-ic="not"></span><span>Мои заметки <span class="say" id="d-not">(0)</span></span></button>
     <button class="ditem" type="button" data-menu="favoriler"><span class="dic amber" data-ic="starOn"></span><span>Избранное <span class="say" id="d-fav">(0)</span></span></button>
     <button class="ditem" type="button" data-menu="isaretler"><span class="dic renkli" data-ic="isaret"></span><span>Мои выделения <span class="say" id="d-isr">(0)</span></span></button>
@@ -870,7 +870,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "12", "yapim": "19 декабря 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 6, 9, 13, 16, 18, 20, 23, 25, 28, 30, 33, 36, 39, 43, 46, 49, 52, 55, 57, 59, 61, 63, 66, 68, 70, 73, 75, 77, 79, 82, 84, 86, 88, 90, 92, 94, 96, 99, 102, 104, 106, 108, 111, 114, 117, 119, 123, 127, 128, 130, 132, 135, 138, 142, 146, 151, 156, 160, 164, 168, 170, 173, 177, 181, 184, 189, 193, 197, 203, 208, 215, 220, 225, 230, 235, 240, 245, 252, 263, 272, 278, 284, 291, 298, 304, 310, 315, 323, 331, 341, 351, 364, 376, 391], "studio": true, "ses": ["audio_mcv", "../iqra-ses-mnr1/audio_mcv"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcv", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
+const B = {"surum": "13", "yapim": "20 декабря 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 6, 9, 13, 16, 18, 20, 23, 25, 28, 30, 33, 36, 39, 43, 46, 49, 52, 55, 57, 59, 61, 63, 66, 68, 70, 73, 75, 77, 79, 82, 84, 86, 88, 90, 92, 94, 96, 99, 102, 104, 106, 108, 111, 114, 117, 119, 123, 127, 128, 130, 132, 135, 138, 142, 146, 151, 156, 160, 164, 168, 170, 173, 177, 181, 184, 189, 193, 197, 203, 208, 215, 220, 225, 230, 235, 240, 245, 252, 263, 272, 278, 284, 291, 298, 304, 310, 315, 323, 331, 341, 351, 364, 376, 391], "studio": true, "ses": ["audio_mcv", "../iqra-ses-mnr1/audio_mcv"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcv", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -3593,10 +3593,10 @@ if (B.studio) { try { ['iqra-tilavet', 'iqra-tilavet-m', 'iqra-tilavet-y'].forEa
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tilDevamKur(1500); }); }
 
 /* ================= Dil seçimi (Sürüm 9): Türkçe · Deutsch · English · Русский ================= */
-const DILLER = [['tr', 'Türkçe', 'index.html'], ['de', 'Deutsch', 'de.html'], ['en', 'English', 'en.html'], ['ru', 'Русский', 'ru.html']];
+const DILLER = [["tr", "Türkçe", "index.html"], ["de", "Deutsch", "de.html"], ["en", "English", "en.html"], ["ru", "Русский", "ru.html"], ["fr", "Français", "fr.html"]];
 function dilSec(trigger) {
   const h = '<div class="dilsec">' + DILLER.map(([k, ad]) => `<button type="button" class="dilb${k === DIL ? ' on' : ''}" data-dil="${k}" lang="${k}"><span class="dilk">${k.toUpperCase()}</span><span>${ad}</span>${k === DIL ? '<span class="dilv">✓</span>' : ''}</button>`).join('') + '</div>';
-  openSheet('Dil · Sprache · Language · Язык', "Выберите язык", h, trigger);
+  openSheet("Dil · Sprache · Language · Язык · Langue", "Выберите язык", h, trigger);
 }
 document.addEventListener('click', ev => {
   const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;

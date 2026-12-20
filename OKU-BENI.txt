@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 11 (18 Aralık 2026) · Türkçe · Deutsch · English · Русский
+iqra · İkra – Sürüm 13 (20 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -6,13 +6,13 @@ Netlify'a yükleme
   1. app.netlify.com'da sitenizi açın: Deploys sekmesi.
   2. Zip'i açın; içindeki klasörün TAMAMINI (index.html'in bulunduğu klasörü) "Drag and drop your site output folder here" alanına sürükleyin.
      (Zip dosyasının kendisini değil, açılmış klasörü sürükleyin.)
-  3. Yayın bitince adresi açın. İlk açılışta dil seçici çıkar; dil sonradan menüdeki "Dil · Sprache · Language · Язык" ile değişir.
+  3. Yayın bitince adresi açın. İlk açılışta dil seçici çıkar; dil sonradan menüdeki "Dil · Sprache · Language · Язык · Langue" ile değişir.
 
 Sayfalar
-  index.html  Türkçe (Sürüm 8 metni, değişmedi)
-  de.html     Deutsch      en.html  English      ru.html  Русский
-  diller.html dört dilin karşılama sayfası (paylaşmak için: …/ikra/diller.html)
-  veri/       Türkçe veri;  veri/de, veri/en, veri/ru öteki diller
+  index.html  Türkçe
+  de.html     Deutsch      en.html  English      ru.html  Русский      fr.html  Français
+  diller.html beş dilin karşılama sayfası (paylaşmak için: …/ikra/diller.html)
+  veri/       Türkçe veri;  veri/de, veri/en, veri/ru, veri/fr öteki diller
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; temizlenmiş master, 128 kbps)
   "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.

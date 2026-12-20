@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1B365D">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>iqra – Türkçe · Deutsch · English · Русский</title>
-<meta name="description" content="iqra: Kur'an'ın holistik meali ve tefsiri; Türkçe, Almanca, İngilizce ve Rusça baskılar.">
+<title>iqra – Türkçe · Deutsch · English · Русский · Français</title>
+<meta name="description" content="iqra: Kur'an'ın holistik meali ve tefsiri; Türkçe, Almanca, İngilizce, Rusça ve Fransızca baskılar.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -69,6 +69,7 @@ body {
 .card:hover .cta { background: var(--teal-hover); }
 [data-theme="dark"] .cta { color: #08121B; }
 footer { text-align: center; padding: 18px 16px 26px; font-size: 0.80rem; color: var(--muted); }
+.grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } .card { padding: 24px 20px; } }
 </style>
 </head>
@@ -79,10 +80,10 @@ footer { text-align: center; padding: 18px 16px 26px; font-size: 0.80rem; color:
   <main class="wrap">
     <header class="hero">
       <div class="logo" aria-label="iqra"><span class="g">i</span>qr<span class="g">a</span></div>
-      <p class="subtitle"><span lang="tr">Holistik Meal ve Tefsir</span> &nbsp;&middot;&nbsp; <span lang="de">Sinnübertragung und ganzheitlicher Tafsir des Korans</span> &nbsp;&middot;&nbsp; <span lang="en">Holistic Qur&#x27;an Translation and Exegesis</span> &nbsp;&middot;&nbsp; <span lang="ru">Смысловой перевод и целостный тафсир Корана</span></p>
+      <p class="subtitle"><span lang="tr">Holistik Meal ve Tefsir</span> &nbsp;&middot;&nbsp; <span lang="de">Sinnübertragung und ganzheitlicher Tafsir des Korans</span> &nbsp;&middot;&nbsp; <span lang="en">Holistic Qur&#x27;an Translation and Exegesis</span> &nbsp;&middot;&nbsp; <span lang="ru">Смысловой перевод и целостный тафсир Корана</span> &nbsp;&middot;&nbsp; <span lang="fr">Traduction sémantique et exégèse holistique du Coran</span></p>
       <span class="edition-pill">2026 &nbsp;&bull;&nbsp; TR · DE · EN · RU</span>
     </header>
-    <section class="grid" aria-label="Türkçe · Deutsch · English · Русский">
+    <section class="grid" aria-label="Türkçe · Deutsch · English · Русский · Français">
       <a class="card" href="index.html?dil=tr" data-dil="tr" lang="tr">
         <div>
           <span class="lang-badge">Türkçe baskı</span>
@@ -119,9 +120,18 @@ footer { text-align: center; padding: 18px 16px 26px; font-size: 0.80rem; color:
         </div>
         <span class="cta">Открыть русское издание &rarr;</span>
       </a>
+      <a class="card" href="fr.html" data-dil="fr" lang="fr">
+        <div>
+          <span class="lang-badge">Édition française</span>
+          <h2>Traduction sémantique et exégèse holistique du Coran</h2>
+          <p>Une voie nouvelle vers le Coran : une traduction et une exégèse holistiques nées de la plume de l’intelligence artificielle, qui mettent en lumière les liens unissant ses versets.</p>
+          <ul class="meta-list"><li>114 sourates</li><li>6 236 versets</li><li>4 tomes</li></ul>
+        </div>
+        <span class="cta">Ouvrir l’édition française &rarr;</span>
+      </a>
     </section>
   </main>
-  <footer>iqra &nbsp;&middot;&nbsp; 2026 &nbsp;&middot;&nbsp; Türkçe · Deutsch · English · Русский</footer>
+  <footer>iqra &nbsp;&middot;&nbsp; 2026 &nbsp;&middot;&nbsp; Türkçe · Deutsch · English · Русский · Français</footer>
 <script>
 (function () {
   var kok = document.documentElement, btn = document.getElementById('tema');
