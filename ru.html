@@ -870,7 +870,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14", "yapim": "20 декабря 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 6, 9, 13, 16, 18, 20, 23, 25, 28, 30, 33, 36, 39, 43, 46, 49, 52, 55, 57, 59, 61, 63, 66, 68, 70, 73, 75, 77, 79, 82, 84, 86, 88, 90, 92, 94, 96, 99, 102, 104, 106, 108, 111, 114, 117, 119, 123, 127, 128, 130, 132, 135, 138, 142, 146, 151, 156, 160, 164, 168, 170, 173, 177, 181, 184, 189, 193, 197, 203, 208, 215, 220, 225, 230, 235, 240, 245, 252, 263, 272, 278, 284, 291, 298, 304, 310, 315, 323, 331, 341, 351, 364, 376, 391], "studio": true, "ses": ["audio_mcs", "../iqra-ses-mnr1/audio_mcs"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcs", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
+const B = {"surum": "14.1", "yapim": "21 декабря 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 6, 9, 13, 16, 18, 20, 23, 25, 28, 30, 33, 36, 39, 43, 46, 49, 52, 55, 57, 59, 61, 63, 66, 68, 70, 73, 75, 77, 79, 82, 84, 86, 88, 90, 92, 94, 96, 99, 102, 104, 106, 108, 111, 114, 117, 119, 123, 127, 128, 130, 132, 135, 138, 142, 146, 151, 156, 160, 164, 168, 170, 173, 177, 181, 184, 189, 193, 197, 203, 208, 215, 220, 225, 230, 235, 240, 245, 252, 263, 272, 278, 284, 291, 298, 304, 310, 315, 323, 331, 341, 351, 364, 376, 391], "studio": true, "ses": ["audio_mcs", "../iqra-ses-mnr1/audio_mcs"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcs", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -1130,7 +1130,7 @@ function render() {
   $('#h-ad').textContent = K.ad;
   $('#btn-kesit').setAttribute('aria-label', 'Выбрать раздел: ' + K.ad + ' ' + K.aralik);
   const f = D.fasikuller.find(x => x.no === K.fasikul);
-  $('#dip').textContent = `${D.eser} · ${f.ad}: ${f.kapsam} · выпуск ${f.surum}`;
+  $('#dip').textContent = `${D.eser} · ${f.ad}: ${f.kapsam} · выпуск ${B.surum}`;
   /* Sürüm 345 (kullanıcının 8 Aralık isteği): en üstteki yazı bölümün başlığıdır; aynı başlık aşağıda ikinci kez yazılmaz */
   const B0 = K.bolumler[0];
   let h = B0 ? `<p class="alt" id="alt">${esc(B0.no)}: ${esc(B0.baslik)}<span class="alt-ar">${B0.aralik.includes('-') ? 'Аяты' : 'Аят'} ${esc(B0.aralik.replace('-', '–'))}</span></p>`
@@ -1741,7 +1741,7 @@ function ipucuCiz() {
 
 /* Güncelleme kontrolü */
 function guncellemeCiz() {
-  const f = D.fasikuller.map(x => `<li>${esc(x.ad)}: ${esc(x.kapsam)} · выпуск содержания ${esc(x.surum)}</li>`).join('');
+  const f = D.fasikuller.map(x => `<li>${esc(x.ad)}: ${esc(x.kapsam)} · выпуск содержания ${esc(B.surum)}</li>`).join('');
   $('#p-govde').innerHTML = `<section class="surum-kart"><svg class="yildiz-bez" aria-hidden="true"><use href="#yildiz8-cizgi"/></svg><span class="eyebrow">Установленный выпуск</span>` +
     `<p class="surum">Выпуск ${esc(B.surum)}</p><p>Дата сборки: ${esc(B.yapim)}</p></section>
     <div class="metin">` + (B.pwa
@@ -2968,7 +2968,7 @@ function showSettings(trigger) {
   openSheet('Вид', 'Настройки',
     `<p class="setlbl">Размер текста</p><div class="seg">${b('fs','kucuk','Мелкий',fs)}${b('fs','orta','Средний',fs)}${b('fs','buyuk','Крупный',fs)}</div>
      <p class="setlbl">Тема</p><div class="seg">${b('th','sistem','Система',th)}${b('th','acik','Светлая',th)}${b('th','koyu','Тёмная',th)}</div>
-     ${ses}<p class="ctx">${VIEW === 'reader' ? esc(f.ad) + ' · выпуск ' + esc(f.surum) : `${HAZIR.length} ${ruN(HAZIR.length, 'сура', 'суры', 'сур')} · ${D.kesitler.length} ${ruN(D.kesitler.length, 'раздел', 'раздела', 'разделов')} · ${AYET_TOPLAM.toLocaleString('ru-RU')} ${ruN(AYET_TOPLAM, 'аят', 'аята', 'аятов')}`}</p>`, trigger);
+     ${ses}<p class="ctx">${VIEW === 'reader' ? esc(f.ad) + ' · выпуск ' + esc(B.surum) : `${HAZIR.length} ${ruN(HAZIR.length, 'сура', 'суры', 'сур')} · ${D.kesitler.length} ${ruN(D.kesitler.length, 'раздел', 'раздела', 'разделов')} · ${AYET_TOPLAM.toLocaleString('ru-RU')} ${ruN(AYET_TOPLAM, 'аят', 'аята', 'аятов')}`}</p>`, trigger);
   tilArayuz();
 }
 function showKey(trigger) {

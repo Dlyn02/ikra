@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 14 (20 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
+iqra · İkra – Sürüm 14.1 (21 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 

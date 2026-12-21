@@ -870,7 +870,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14", "yapim": "20 décembre 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 30, 32, 34, 36, 38, 40, 43, 45, 47, 49, 51, 52, 54, 56, 58, 60, 63, 66, 68, 69, 73, 87, 103, 124, 140, 155, 182, 202, 223, 250, 282], "studio": true, "ses": ["audio_mcs", "../iqra-ses-mnr1/audio_mcs"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcs", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
+const B = {"surum": "14.1", "yapim": "21 décembre 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 30, 32, 34, 36, 38, 40, 43, 45, 47, 49, 51, 52, 54, 56, 58, 60, 63, 66, 68, 69, 73, 87, 103, 124, 140, 155, 182, 202, 223, 250, 282], "studio": true, "ses": ["audio_mcs", "../iqra-ses-mnr1/audio_mcs"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcs", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -1130,7 +1130,7 @@ function render() {
   $('#h-ad').textContent = K.ad;
   $('#btn-kesit').setAttribute('aria-label', 'Choisir une section : ' + K.ad + ' ' + K.aralik);
   const f = D.fasikuller.find(x => x.no === K.fasikul);
-  $('#dip').textContent = `${D.eser} · ${f.ad}: ${f.kapsam} · version ${f.surum}`;
+  $('#dip').textContent = `${D.eser} · ${f.ad}: ${f.kapsam} · version ${B.surum}`;
   /* Sürüm 345 (kullanıcının 8 Aralık isteği): en üstteki yazı bölümün başlığıdır; aynı başlık aşağıda ikinci kez yazılmaz */
   const B0 = K.bolumler[0];
   let h = B0 ? `<p class="alt" id="alt">${esc(B0.no)} : ${esc(B0.baslik)}<span class="alt-ar">${B0.aralik.includes('-') ? 'Versets' : 'Verset'} ${esc(B0.aralik.replace('-', '–'))}</span></p>`
@@ -1741,7 +1741,7 @@ function ipucuCiz() {
 
 /* Güncelleme kontrolü */
 function guncellemeCiz() {
-  const f = D.fasikuller.map(x => `<li>${esc(x.ad)} : ${esc(x.kapsam)} · version du contenu ${esc(x.surum)}</li>`).join('');
+  const f = D.fasikuller.map(x => `<li>${esc(x.ad)} : ${esc(x.kapsam)} · version du contenu ${esc(B.surum)}</li>`).join('');
   $('#p-govde').innerHTML = `<section class="surum-kart"><svg class="yildiz-bez" aria-hidden="true"><use href="#yildiz8-cizgi"/></svg><span class="eyebrow">Version installée</span>` +
     `<p class="surum">Version ${esc(B.surum)}</p><p>Publiée le ${esc(B.yapim)}</p></section>
     <div class="metin">` + (B.pwa
@@ -2966,7 +2966,7 @@ function showSettings(trigger) {
   openSheet('Affichage', 'Réglages',
     `<p class="setlbl">Taille du texte</p><div class="seg">${b('fs','kucuk','Petite',fs)}${b('fs','orta','Moyenne',fs)}${b('fs','buyuk','Grande',fs)}</div>
      <p class="setlbl">Thème</p><div class="seg">${b('th','sistem','Système',th)}${b('th','acik','Clair',th)}${b('th','koyu','Sombre',th)}</div>
-     ${ses}<p class="ctx">${VIEW === 'reader' ? esc(f.ad) + ' · version ' + esc(f.surum) : `${HAZIR.length} sourates · ${D.kesitler.length} sections · ${AYET_TOPLAM.toLocaleString('fr-FR')} versets`}</p>`, trigger);
+     ${ses}<p class="ctx">${VIEW === 'reader' ? esc(f.ad) + ' · version ' + esc(B.surum) : `${HAZIR.length} sourates · ${D.kesitler.length} sections · ${AYET_TOPLAM.toLocaleString('fr-FR')} versets`}</p>`, trigger);
   tilArayuz();
 }
 function showKey(trigger) {

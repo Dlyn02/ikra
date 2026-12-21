@@ -870,7 +870,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14", "yapim": "20. Dezember 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 7, 12, 18, 23, 28, 33, 37, 42, 49, 54, 60, 65, 69, 73, 78, 82, 86, 89, 96, 104, 113, 121, 126, 131, 136, 140, 146, 151, 157, 162, 168, 173, 179, 185, 191, 197, 204, 210, 217, 227, 236, 247, 256, 263, 271, 279, 284, 291, 299, 307, 317, 330, 340, 348, 355, 367, 387, 401, 414, 426, 439, 452, 468, 491], "studio": true, "ses": ["audio_mcs", "../iqra-ses-mnr1/audio_mcs"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcs", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
+const B = {"surum": "14.1", "yapim": "21. Dezember 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 7, 12, 18, 23, 28, 33, 37, 42, 49, 54, 60, 65, 69, 73, 78, 82, 86, 89, 96, 104, 113, 121, 126, 131, 136, 140, 146, 151, 157, 162, 168, 173, 179, 185, 191, 197, 204, 210, 217, 227, 236, 247, 256, 263, 271, 279, 284, 291, 299, 307, 317, 330, 340, 348, 355, 367, 387, 401, 414, 426, 439, 452, 468, 491], "studio": true, "ses": ["audio_mcs", "../iqra-ses-mnr1/audio_mcs"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcs", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -1130,7 +1130,7 @@ function render() {
   $('#h-ad').textContent = K.ad;
   $('#btn-kesit').setAttribute('aria-label', 'Abschnitt wählen: ' + K.ad + ' ' + K.aralik);
   const f = D.fasikuller.find(x => x.no === K.fasikul);
-  $('#dip').textContent = `${D.eser} · ${f.ad}: ${f.kapsam} · Version ${f.surum}`;
+  $('#dip').textContent = `${D.eser} · ${f.ad}: ${f.kapsam} · Version ${B.surum}`;
   /* Sürüm 345 (kullanıcının 8 Aralık isteği): en üstteki yazı bölümün başlığıdır; aynı başlık aşağıda ikinci kez yazılmaz */
   const B0 = K.bolumler[0];
   let h = B0 ? `<p class="alt" id="alt">${esc(B0.no)}: ${esc(B0.baslik)}<span class="alt-ar">${B0.aralik.includes('-') ? 'Verse' : 'Vers'} ${esc(B0.aralik.replace('-', '–'))}</span></p>`
@@ -1741,7 +1741,7 @@ function ipucuCiz() {
 
 /* Güncelleme kontrolü */
 function guncellemeCiz() {
-  const f = D.fasikuller.map(x => `<li>${esc(x.ad)}: ${esc(x.kapsam)} · Inhaltsversion ${esc(x.surum)}</li>`).join('');
+  const f = D.fasikuller.map(x => `<li>${esc(x.ad)}: ${esc(x.kapsam)} · Inhaltsversion ${esc(B.surum)}</li>`).join('');
   $('#p-govde').innerHTML = `<section class="surum-kart"><svg class="yildiz-bez" aria-hidden="true"><use href="#yildiz8-cizgi"/></svg><span class="eyebrow">Installierte Version</span>` +
     `<p class="surum">Version ${esc(B.surum)}</p><p>Erstellt am: ${esc(B.yapim)}</p></section>
     <div class="metin">` + (B.pwa
@@ -2970,7 +2970,7 @@ function showSettings(trigger) {
   openSheet('Ansicht', 'Einstellungen',
     `<p class="setlbl">Textgröße</p><div class="seg">${b('fs','kucuk','Klein',fs)}${b('fs','orta','Mittel',fs)}${b('fs','buyuk','Groß',fs)}</div>
      <p class="setlbl">Thema</p><div class="seg">${b('th','sistem','System',th)}${b('th','acik','Hell',th)}${b('th','koyu','Dunkel',th)}</div>
-     ${ses}<p class="ctx">${VIEW === 'reader' ? esc(f.ad) + ' · Version ' + esc(f.surum) : `${HAZIR.length} Suren · ${D.kesitler.length} Abschnitte · ${AYET_TOPLAM.toLocaleString('de-DE')} Verse`}</p>`, trigger);
+     ${ses}<p class="ctx">${VIEW === 'reader' ? esc(f.ad) + ' · Version ' + esc(B.surum) : `${HAZIR.length} Suren · ${D.kesitler.length} Abschnitte · ${AYET_TOPLAM.toLocaleString('de-DE')} Verse`}</p>`, trigger);
   tilArayuz();
 }
 function showKey(trigger) {

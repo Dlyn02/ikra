@@ -872,7 +872,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14", "yapim": "20 Aralık 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 8, 15, 22, 27, 30, 33, 37, 41, 45, 49, 53, 56, 59, 62, 65, 69, 73, 78, 82, 86, 90, 94, 98, 102, 106, 110, 114, 119, 124, 128, 132, 137, 142, 148, 153, 158, 164, 169, 173, 178, 183, 188, 193, 198, 203, 209, 214, 219, 225, 230, 236, 241, 246, 252, 258, 265, 271, 277, 286, 293, 301, 309, 316, 321, 327, 335, 343, 352, 365, 379], "studio": true, "ses": ["audio_mcs", "../iqra-ses-mnr1/audio_mcs"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcs", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
+const B = {"surum": "14.1", "yapim": "21 Aralık 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 8, 15, 22, 27, 30, 33, 37, 41, 45, 49, 53, 56, 59, 62, 65, 69, 73, 78, 82, 86, 90, 94, 98, 102, 106, 110, 114, 119, 124, 128, 132, 137, 142, 148, 153, 158, 164, 169, 173, 178, 183, 188, 193, 198, 203, 209, 214, 219, 225, 230, 236, 241, 246, 252, 258, 265, 271, 277, 286, 293, 301, 309, 316, 321, 327, 335, 343, 352, 365, 379], "studio": true, "ses": ["audio_mcs", "../iqra-ses-mnr1/audio_mcs"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcs", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -1129,7 +1129,7 @@ function render() {
   $('#h-ad').textContent = K.ad;
   $('#btn-kesit').setAttribute('aria-label', 'Bölüm seç: ' + K.ad + ' ' + K.aralik);
   const f = D.fasikuller.find(x => x.no === K.fasikul);
-  $('#dip').textContent = `${D.eser} · ${f.ad}: ${f.kapsam} · sürüm ${f.surum}`;
+  $('#dip').textContent = `${D.eser} · ${f.ad}: ${f.kapsam} · sürüm ${B.surum}`;
   /* Sürüm 345 (kullanıcının 8 Aralık isteği): en üstteki yazı bölümün başlığıdır; aynı başlık aşağıda ikinci kez yazılmaz */
   const B0 = K.bolumler[0];
   let h = B0 ? `<p class="alt" id="alt">${esc(B0.no)} Bölüm: ${esc(B0.baslik)}<span class="alt-ar">${esc(B0.aralik.replace('-', '–'))}. ${B0.aralik.includes('-') ? 'ayetler' : 'ayet'}</span></p>`
@@ -1729,7 +1729,7 @@ function ipucuCiz() {
 
 /* Güncelleme kontrolü */
 function guncellemeCiz() {
-  const f = D.fasikuller.map(x => `<li>${esc(x.ad)}: ${esc(x.kapsam)} · içerik sürümü ${esc(x.surum)}</li>`).join('');
+  const f = D.fasikuller.map(x => `<li>${esc(x.ad)}: ${esc(x.kapsam)} · içerik sürümü ${esc(B.surum)}</li>`).join('');
   $('#p-govde').innerHTML = `<section class="surum-kart"><svg class="yildiz-bez" aria-hidden="true"><use href="#yildiz8-cizgi"/></svg><span class="eyebrow">Yüklü sürüm</span>` +
     `<p class="surum">Sürüm ${esc(B.surum)}</p><p>Yapım tarihi: ${esc(B.yapim)}</p></section>
     <div class="metin">` + (B.pwa
@@ -2955,7 +2955,7 @@ function showSettings(trigger) {
   openSheet('Görünüm', 'Ayarlar',
     `<p class="setlbl">Yazı boyutu</p><div class="seg">${b('fs','kucuk','Küçük',fs)}${b('fs','orta','Orta',fs)}${b('fs','buyuk','Büyük',fs)}</div>
      <p class="setlbl">Tema</p><div class="seg">${b('th','sistem','Sistem',th)}${b('th','acik','Açık',th)}${b('th','koyu','Koyu',th)}</div>
-     ${ses}<p class="ctx">${VIEW === 'reader' ? esc(f.ad) + ' · sürüm ' + esc(f.surum) : `${HAZIR.length} sure · ${D.kesitler.length} bölüm · ${AYET_TOPLAM} ayet`}</p>`, trigger);
+     ${ses}<p class="ctx">${VIEW === 'reader' ? esc(f.ad) + ' · sürüm ' + esc(B.surum) : `${HAZIR.length} sure · ${D.kesitler.length} bölüm · ${AYET_TOPLAM} ayet`}</p>`, trigger);
   tilArayuz();
 }
 function showKey(trigger) {
