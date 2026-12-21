@@ -870,7 +870,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14.1", "yapim": "21 December 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 7, 14, 21, 27, 31, 36, 41, 47, 53, 58, 63, 70, 79, 87, 95, 102, 110, 117, 124, 130, 138, 145, 151, 158, 166, 178, 192, 201, 210, 221, 233, 247, 263, 275, 285, 299, 324, 340, 358, 374, 394, 419, 453, 503], "studio": true, "ses": ["audio_mcs", "../iqra-ses-mnr1/audio_mcs"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcs", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
+const B = {"surum": "14.2", "yapim": "21 December 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 7, 14, 21, 27, 31, 36, 41, 47, 53, 58, 63, 70, 79, 87, 95, 102, 110, 117, 124, 130, 138, 145, 151, 158, 166, 178, 192, 201, 210, 221, 233, 247, 263, 275, 285, 299, 324, 340, 358, 374, 394, 419, 453, 503], "studio": true, "ses": ["audio_mcd", "../iqra-ses-mnr1/audio_mcd"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcd", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -3228,7 +3228,7 @@ if (B.pwa && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)
 /* ================= Tilavet (Sürüm 9.8): internetsiz dinleme, kaldığı saniyeden sürme, indirme =================
    Kayıtlar telefonda (IndexedDB: iqra-tilavet) saklanır ve Blob adresiyle çalınır; iPhone'da da internetsiz çalar.
    Kaynak sırası: telefondaki kayıt → App'in yanındaki audio_mnr (ya da iqra-ses-mnrN depoları) → everyayah.com.
-   Sürüm 12: kayıtlar mücevved master (başı ve sonu temizlenmiş, ses yüksekliği eşit); Sürüm 14: tok ve sıcak (audio_mcs). everyayah'taki ham mücevved
+   Sürüm 12: kayıtlar mücevved master (başı ve sonu temizlenmiş, ses yüksekliği eşit); Sürüm 14: tok ve sıcak (audio_mcs); Sürüm 14.2: coşkuda özgün parlaklık (audio_mcd). everyayah'taki ham mücevved
    yalnız son çare: telefona yazılmaz (TIL_HAM). */
 const TIL_EA = 'https://everyayah.com/data/Abdul_Basit_Mujawwad_128kbps/';
 const TIL_VAR = new Set(), TIL_UCUS = new Map(), TIL_HAM = new Set();
@@ -3238,7 +3238,7 @@ const IC_IND = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4v
 function tdb() {
   return TIL_DB || (TIL_DB = new Promise((ok, no) => {
     try {
-      const r = indexedDB.open('iqra-tilavet-s', 1);
+      const r = indexedDB.open('iqra-tilavet-d', 1);
       r.onupgradeneeded = () => { try { r.result.createObjectStore('k'); } catch (e) {} };
       r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked'));
     } catch (e) { no(e); }
@@ -3272,7 +3272,7 @@ function tilIndir1(k, sinyal) {
   const p = (async () => {
     if (sinyal) await tilYokBekle();
     const l = tilKaynaklar(k, !!sinyal);
-    if (!l.length) TIL_SON_HATA = 'mcs yok';
+    if (!l.length) TIL_SON_HATA = 'mcd yok';
     for (let i = 0; i < l.length; i++) {
       try {
         const r = await fetch(l[i], sinyal ? { signal: sinyal } : {});
@@ -3599,7 +3599,7 @@ document.addEventListener('click', ev => {
 addEventListener('pagehide', () => { if (PL && PL.studio && !PL.bitti) tilKaydet(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && PL && PL.studio && !PL.bitti) tilKaydet(); });
 /* Sürüm 14: tok ve sıcak mücevved kayıtlara geçildi; eski kayıtlar (iqra-tilavet: ham mücevved, -m: murattal, -y: minare, -c: Sürüm 12 mücevved) telefondan silinir */
-if (B.studio) { try { ['iqra-tilavet', 'iqra-tilavet-m', 'iqra-tilavet-y', 'iqra-tilavet-c'].forEach(n => indexedDB.deleteDatabase(n)); } catch (e) {} setTimeout(() => tilVarYukle().then(() => tilDevamKur(2500)), 400);
+if (B.studio) { try { ['iqra-tilavet', 'iqra-tilavet-m', 'iqra-tilavet-y', 'iqra-tilavet-c', 'iqra-tilavet-s'].forEach(n => indexedDB.deleteDatabase(n)); } catch (e) {} setTimeout(() => tilVarYukle().then(() => tilDevamKur(2500)), 400);
   addEventListener('online', () => tilDevamKur(1500));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tilDevamKur(1500); }); }
 

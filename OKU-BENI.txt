@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 14.1 (21 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
+iqra · İkra – Sürüm 14.2 (21 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -19,15 +19,17 @@ Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvam
   Kayıtların başında kalan önceki ayet yankısı temizlendi, sonraki ayet kırıntısı kesildi; bütün sureler aynı ses yüksekliğinde.
   Sürüm 14: ses tok ve sıcak: her surenin ses rengi okuyucunun en dolgun, salon yankısı zengin kayıtlarına yaklaştırıldı, uğultu ve
   hışırtı temizlendi; doğal dinamiği korundu (sıkıştırma yok); yankısı az, kuru kalan kayıtlara hafif bir salon havası verildi.
+  Sürüm 14.2: sakin yerler tok ve sıcak kalır; okuyucu sesini yükseltip tize çıktıkça özgün kayıttaki parlaklık ve çınlama geri
+  gelir; sesin en yükseğe çıkışı ve en aşağıya inişi özgün tilavetteki gibidir.
   Ses ayarı: Ayarlar › Ses ayarı (Sıcaklık −5…+5, 0 kaydın kendi tonu; Bas, Ses, Tiz; hazır tonlar Düz, Sıcak, Net, Derin);
   telefonda her kayda uygulanır.
   Tilavet kaldığı ayetten ve saniyeden sürer; ana sayfadaki "Tilavete devam et" ve ayet menüsündeki "Buradan dinle" de kullanılabilir.
   İnternetsiz: dinlenen her ayet telefonda saklanır. Ayarlar › Tilavet bölümünden bir sure, 30. cüz, bir sure aralığı ya da
   tamamı indirilebilir; indirilenler iPhone'da da Android'de de internetsiz çalar.
-  Kayıtların yeri: önce App'in yanındaki audio_mcs/ klasörü (audio_mcs/001_001.mp3 … 114_006.mp3; besmele 001_001),
-  yoksa GitHub'daki iqra-ses-mnr1, -mnr2 … depolarındaki audio_mcs/ klasörleri; ikisine de ulaşılamazsa son çare olarak
+  Kayıtların yeri: önce App'in yanındaki audio_mcd/ klasörü (audio_mcd/001_001.mp3 … 114_006.mp3; besmele 001_001),
+  yoksa GitHub'daki iqra-ses-mnr1, -mnr2 … depolarındaki audio_mcd/ klasörleri; ikisine de ulaşılamazsa son çare olarak
   everyayah.com'daki temizlenmemiş kayıt çalınır (telefona indirilmez).
-  Eski audio_mcv, audio_mnr, audio_arm, audio_ar klasörleri artık kullanılmaz; silinebilir.
+  Eski audio_mcs, audio_mcv, audio_mnr, audio_arm, audio_ar klasörleri artık kullanılmaz; silinebilir.
   Telefona daha önce indirilmiş kayıtlar ilk açılışta silinir; yeniden indirilmesi gerekir.
   Ayetler arası bekleme: Ayarlar › 1, 2, 3 ya da 5 sn.
   İndirme: inmeyen kayıt yeniden denenir; bağlantı koparsa bekler, yarıda kalırsa uygulama açılınca ya da internet gelince
@@ -36,12 +38,12 @@ Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvam
 GitHub Pages (site başına 1 GB sınırı olduğu için ses ayrı depolarda)
   Aynı GitHub hesabında açık (public) depolar:
     ikra            bu klasörün içindekiler (index.html deponun kökünde)
-    iqra-ses-mnr1   içinde audio_mcs/ klasörü: sure 1–6
-    iqra-ses-mnr2   içinde audio_mcs/ klasörü: sure 7–18
-    iqra-ses-mnr3   içinde audio_mcs/ klasörü: sure 19–37
-    iqra-ses-mnr4   içinde audio_mcs/ klasörü: sure 38–114
+    iqra-ses-mnr1   içinde audio_mcd/ klasörü: sure 1–6
+    iqra-ses-mnr2   içinde audio_mcd/ klasörü: sure 7–18
+    iqra-ses-mnr3   içinde audio_mcd/ klasörü: sure 19–37
+    iqra-ses-mnr4   içinde audio_mcd/ klasörü: sure 38–114
   Her depoda Settings › Pages › Branch: main, / (root) › Save.
-  Adres: https://KULLANICI-ADI.github.io/ikra/ ; uygulama sesi ../iqra-ses-mnrN/audio_mcs/ yolundan kendisi bulur.
+  Adres: https://KULLANICI-ADI.github.io/ikra/ ; uygulama sesi ../iqra-ses-mnrN/audio_mcd/ yolundan kendisi bulur.
 
 Çevrimdışı
   Uygulama telefona eklenince (Ana Ekrana Ekle) seçili dilin bütün sureleri arka planda cihaza kaydedilir.
