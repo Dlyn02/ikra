@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 14.2 (21 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
+iqra · İkra – Sürüm 14.3 (22 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -13,6 +13,8 @@ Sayfalar
   de.html     Deutsch      en.html  English      ru.html  Русский      fr.html  Français
   diller.html beş dilin karşılama sayfası (paylaşmak için: …/ikra/diller.html)
   veri/       Türkçe veri;  veri/de, veri/en, veri/ru, veri/fr öteki diller
+
+Sürüm 14.3: beş dilde mealden ayete uymayan modern ve teknik sözler çıkarıldı; meallerin geri kalanı ve tefsir aynıdır.
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvamında master, 128 kbps)
   "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.
