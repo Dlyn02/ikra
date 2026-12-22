@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 14.5 (22 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
+iqra · İkra – Sürüm 14.6 (22 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -14,25 +14,25 @@ Sayfalar
   diller.html beş dilin karşılama sayfası (paylaşmak için: …/ikra/diller.html)
   veri/       Türkçe veri;  veri/de, veri/en, veri/ru, veri/fr öteki diller
 
-Sürüm 14.5: tilavette kısık kalan 1 193 ayet (93 sure) daha işitilir hâle getirildi; öteki kayıtlar, mealler ve tefsir aynıdır.
+Sürüm 14.6: tilavetin sesi özgün kayıttaki doğal hâline getirildi; eklenmiş yankı kaldırıldı, boğuk kalan kayıtlar netleştirildi.
+Mealler ve tefsir aynıdır.
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvamında master, değişken hızlı MP3, ortalama 150 kbps)
   "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.
   Kayıtların başında kalan önceki ayet yankısı temizlendi, sonraki ayet kırıntısı kesildi; bütün sureler aynı ses yüksekliğinde.
-  Okuyucu sesini yükselttiği yerlerde özgün kaydın tonu ve parlaklığı, üstüne hafif bir açıklık; en yükseğe çıkışı ve
-  en aşağıya inişi biraz daha belirgin; sıkıştırma yok. Sakin yerlerde hafif sıcaklık; uğultu temizlendi, yankısı az kayıtlara hafif
-  bir salon havası verildi. Sürüm 14.5: özgünde de kısık okunan ayetler artık daha da kısılmaz, sesleri özgündeki düzeylerine yakındır.
+  Sürüm 14.6: okuyucunun sesi, iniş çıkışı ve salonun kendi yankısı özgün kayıttaki gibidir; sonradan yankı eklenmez, sıkıştırma yoktur.
+  Uğultu temizlendi. Özgün kaydı boğuk olan sureler (başta Fâtiha) netleştirildi; çok kısık okunan ayetler biraz daha işitilir.
   Ses ayarı: Ayarlar › Ses ayarı (Sıcaklık −5…+5, 0 kaydın kendi tonu; Bas, Ses, Tiz; hazır tonlar Düz, Sıcak, Net, Derin);
   telefonda her kayda uygulanır.
   Tilavet kaldığı ayetten ve saniyeden sürer; ana sayfadaki "Tilavete devam et" ve ayet menüsündeki "Buradan dinle" de kullanılabilir.
   İnternetsiz: dinlenen her ayet telefonda saklanır. Ayarlar › Tilavet bölümünden bir sure, 30. cüz, bir sure aralığı ya da
   tamamı indirilebilir; indirilenler iPhone'da da Android'de de internetsiz çalar.
-  Kayıtların yeri: önce App'in yanındaki audio_mco/ klasörü (audio_mco/001_001.mp3 … 114_006.mp3; besmele 001_001),
-  yoksa GitHub'daki iqra-ses-mnr1, -mnr2 … depolarındaki audio_mco/ klasörleri; ikisine de ulaşılamazsa son çare olarak
+  Kayıtların yeri: önce App'in yanındaki audio_mcn/ klasörü (audio_mcn/001_001.mp3 … 114_006.mp3; besmele 001_001),
+  yoksa GitHub'daki iqra-ses-mnr1, -mnr2 … depolarındaki audio_mcn/ klasörleri; ikisine de ulaşılamazsa son çare olarak
   everyayah.com'daki temizlenmemiş kayıt çalınır (telefona indirilmez).
-  Eski audio_mcd, audio_mcs, audio_mcv, audio_mnr, audio_arm, audio_ar klasörleri artık kullanılmaz; silinebilir.
-  Telefona Sürüm 14.4 ile indirilmiş kayıtlar durur; yalnız yenilenen 1 193 ayet, internet varken dinlendikçe ya da yeniden "İndir"
-  denince yenisiyle değişir (o zamana kadar eskisi çalar). Daha eski sürümlerin kayıtları ilk açılışta silinir.
+  Eski audio_mco, audio_mcd, audio_mcs, audio_mcv, audio_mnr, audio_arm, audio_ar klasörleri artık kullanılmaz; silinebilir.
+  Telefona eski sürümlerle indirilmiş kayıtlar ilk açılışta silinir; yenileri dinlendikçe ya da "İndir" denince iner.
+  Eski kayıtlar için yapılmış ses ayarı (Sıcaklık, Bas, Ses, Tiz) ilk açılışta bir kez sıfırlanır; sonra istenildiği gibi seçilir.
   Ayetler arası bekleme: Ayarlar › 1, 2, 3 ya da 5 sn.
   İndirme: inmeyen kayıt yeniden denenir; bağlantı koparsa bekler, yarıda kalırsa uygulama açılınca ya da internet gelince
   kaldığı yerden kendiliğinden sürer; indirme sürerken ekran açık kalır.
@@ -40,12 +40,12 @@ Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvam
 GitHub Pages (site başına 1 GB sınırı olduğu için ses ayrı depolarda)
   Aynı GitHub hesabında açık (public) depolar:
     ikra            bu klasörün içindekiler (index.html deponun kökünde)
-    iqra-ses-mnr1   içinde audio_mco/ klasörü: sure 1–6
-    iqra-ses-mnr2   içinde audio_mco/ klasörü: sure 7–18
-    iqra-ses-mnr3   içinde audio_mco/ klasörü: sure 19–37
-    iqra-ses-mnr4   içinde audio_mco/ klasörü: sure 38–114
+    iqra-ses-mnr1   içinde audio_mcn/ klasörü: sure 1–6
+    iqra-ses-mnr2   içinde audio_mcn/ klasörü: sure 7–18
+    iqra-ses-mnr3   içinde audio_mcn/ klasörü: sure 19–37
+    iqra-ses-mnr4   içinde audio_mcn/ klasörü: sure 38–114
   Her depoda Settings › Pages › Branch: main, / (root) › Save.
-  Adres: https://KULLANICI-ADI.github.io/ikra/ ; uygulama sesi ../iqra-ses-mnrN/audio_mco/ yolundan kendisi bulur.
+  Adres: https://KULLANICI-ADI.github.io/ikra/ ; uygulama sesi ../iqra-ses-mnrN/audio_mcn/ yolundan kendisi bulur.
 
 Çevrimdışı
   Uygulama telefona eklenince (Ana Ekrana Ekle) seçili dilin bütün sureleri arka planda cihaza kaydedilir.
