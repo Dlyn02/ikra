@@ -870,7 +870,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14.3", "yapim": "22 December 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 7, 14, 21, 27, 31, 36, 41, 47, 53, 58, 63, 70, 79, 87, 95, 102, 110, 117, 124, 130, 138, 145, 151, 158, 166, 178, 192, 201, 210, 221, 233, 247, 263, 275, 285, 299, 324, 340, 358, 374, 394, 419, 453, 503], "studio": true, "ses": ["audio_mcd", "../iqra-ses-mnr1/audio_mcd"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcd", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
+const B = {"surum": "14.4", "yapim": "22 December 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 7, 14, 21, 27, 31, 36, 41, 47, 53, 58, 63, 70, 79, 87, 95, 102, 110, 117, 124, 130, 138, 145, 151, 158, 166, 178, 192, 201, 210, 221, 233, 247, 263, 275, 285, 299, 324, 340, 358, 374, 394, 419, 453, 503], "studio": true, "ses": ["audio_mco", "../iqra-ses-mnr1/audio_mco"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mco", "ses_depo": "iqra-ses-mnr", "ses_kes": []};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -2415,7 +2415,7 @@ function sesHatasi(kod, varsayilan) {
    Uygulama klasöründe audio_en/SSS_VVV.mp3 kayıtları varsa ayetler (ve besmele) bu kayıtlardan çalınır;
    açıklamalar ve kayıt bulunmayan yerler cihazın sesiyle okunur. Klasör yoksa her şey cihaz sesiyle sürer. */
 const STUDIO_AD = "Abdul Basit Abdus Samad";
-const TIL = {"ad": "Abdul Basit Abdus Samad", "hiz": "Reading speed", "okuyan": "Reciter: Abdul Basit Abdus Samad (mujawwad)", "not_": "Listen plays the Arabic recitation of the surah verse by verse; the translation of the verse being recited is highlighted. Verses you hear are saved on your device and then play offline too; you can download a surah or everything below.", "ios": "On iPhone and iPad, sound may be muted in silent mode; if you hear nothing, turn silent mode off.", "yok": "This verse is not saved on your device. Connect to the internet or download the surah under Settings › Recitation.", "eq": "Sound", "eq_bas": "Bass", "eq_orta": "Voice", "eq_tiz": "Treble", "eq_duz": "Flat", "eq_sicak": "Warm", "eq_net": "Clear", "eq_derin": "Deep", "eq_not": "The setting is applied on your device to every recording, also on the lock screen.", "sicaklik": "Warmth", "sicaklik_not": "Warmth 0 is the recording’s own tone; towards plus it becomes warmer and softer, towards minus cooler and brighter.", "devam_ind": "Resuming the download.", "bekliyor": "The download is waiting: no internet connection.", "yarim": "The download was interrupted; it will resume by itself once you are connected.", "acik_tut": "Keep the app open until the download finishes; the screen stays on.", "eksik": "{n} verses still to download", "ara": "Pause between verses", "ara_yok": "None", "sn": "s", "baslik": "Recitation: listen offline", "bu_sure": "Download this surah", "cuz30": "Juz 30 (surahs 78–114)", "tumu": "Download everything (about 3.2 GB)", "aralik": "Surahs from – to", "indir_k": "Download", "iptal": "Stop download", "sil": "Delete downloads", "tumu_soru": "The whole recitation is about 3.2 GB and takes a long time; Wi-Fi is recommended. Start?", "sil_soru": "Delete all downloaded recitations from this device?", "kayitli": "Saved on device: {n} verses", "mb": "MB", "bitti": "Download complete; these recordings also play offline.", "hata": "Some recordings did not download; please try again.", "durdu": "Download stopped.", "zaten": "A download is already running.", "zaten_var": "These are already saved on your device.", "cevrimdisi": "Downloading needs an internet connection.", "alan_yok": "Your device is out of space; the download stopped.", "sure_kayitli": "The recitation of {ad} is saved on your device.", "sil_k": "Delete", "silindi": "Deleted.", "devam": "Continue recitation", "hatim": "You have completed the recitation of the whole Qur'an.", "basla_lbl": "Start here (surah : verse)", "basla": "Start", "sure": "Surah", "ayet": "Verse", "ind_tam": "Saved", "dokun": "Tap play to continue.", "konum": "Recitation position"};
+const TIL = {"ad": "Abdul Basit Abdus Samad", "hiz": "Reading speed", "okuyan": "Reciter: Abdul Basit Abdus Samad (mujawwad)", "not_": "Listen plays the Arabic recitation of the surah verse by verse; the translation of the verse being recited is highlighted. Verses you hear are saved on your device and then play offline too; you can download a surah or everything below.", "ios": "On iPhone and iPad, sound may be muted in silent mode; if you hear nothing, turn silent mode off.", "yok": "This verse is not saved on your device. Connect to the internet or download the surah under Settings › Recitation.", "eq": "Sound", "eq_bas": "Bass", "eq_orta": "Voice", "eq_tiz": "Treble", "eq_duz": "Flat", "eq_sicak": "Warm", "eq_net": "Clear", "eq_derin": "Deep", "eq_not": "The setting is applied on your device to every recording, also on the lock screen.", "sicaklik": "Warmth", "sicaklik_not": "Warmth 0 is the recording’s own tone; towards plus it becomes warmer and softer, towards minus cooler and brighter.", "devam_ind": "Resuming the download.", "bekliyor": "The download is waiting: no internet connection.", "yarim": "The download was interrupted; it will resume by itself once you are connected.", "acik_tut": "Keep the app open until the download finishes; the screen stays on.", "eksik": "{n} verses still to download", "ara": "Pause between verses", "ara_yok": "None", "sn": "s", "baslik": "Recitation: listen offline", "bu_sure": "Download this surah", "cuz30": "Juz 30 (surahs 78–114)", "tumu": "Download everything (about 4.0 GB)", "aralik": "Surahs from – to", "indir_k": "Download", "iptal": "Stop download", "sil": "Delete downloads", "tumu_soru": "The whole recitation is about 4.0 GB and takes a long time; Wi-Fi is recommended. Start?", "sil_soru": "Delete all downloaded recitations from this device?", "kayitli": "Saved on device: {n} verses", "mb": "MB", "bitti": "Download complete; these recordings also play offline.", "hata": "Some recordings did not download; please try again.", "durdu": "Download stopped.", "zaten": "A download is already running.", "zaten_var": "These are already saved on your device.", "cevrimdisi": "Downloading needs an internet connection.", "alan_yok": "Your device is out of space; the download stopped.", "sure_kayitli": "The recitation of {ad} is saved on your device.", "sil_k": "Delete", "silindi": "Deleted.", "devam": "Continue recitation", "hatim": "You have completed the recitation of the whole Qur'an.", "basla_lbl": "Start here (surah : verse)", "basla": "Start", "sure": "Surah", "ayet": "Verse", "ind_tam": "Saved", "dokun": "Tap play to continue.", "konum": "Recitation position"};
 const STUDIO_UYMAZ = new Set([]);
 const STUDIO = { var: false, yoklandi: false, a: null, t: 0, hata: 0, kok: '' };
 /* Sürüm 9.2: kayıtlar önce App'in yanında (audio_xx), yoksa aynı GitHub hesabındaki ses deposunda (../iqra-ses-xx/audio_xx) aranır */
@@ -3228,7 +3228,7 @@ if (B.pwa && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)
 /* ================= Tilavet (Sürüm 9.8): internetsiz dinleme, kaldığı saniyeden sürme, indirme =================
    Kayıtlar telefonda (IndexedDB: iqra-tilavet) saklanır ve Blob adresiyle çalınır; iPhone'da da internetsiz çalar.
    Kaynak sırası: telefondaki kayıt → App'in yanındaki audio_mnr (ya da iqra-ses-mnrN depoları) → everyayah.com.
-   Sürüm 12: kayıtlar mücevved master (başı ve sonu temizlenmiş, ses yüksekliği eşit); Sürüm 14: tok ve sıcak (audio_mcs); Sürüm 14.2: coşkuda özgün parlaklık (audio_mcd). everyayah'taki ham mücevved
+   Sürüm 12: kayıtlar mücevved master (başı ve sonu temizlenmiş, ses yüksekliği eşit); Sürüm 14: tok ve sıcak (audio_mcs); Sürüm 14.2: coşkuda özgün parlaklık (audio_mcd); Sürüm 14.4: özgün parlaklık, belirgin iniş-çıkış (audio_mco). everyayah'taki ham mücevved
    yalnız son çare: telefona yazılmaz (TIL_HAM). */
 const TIL_EA = 'https://everyayah.com/data/Abdul_Basit_Mujawwad_128kbps/';
 const TIL_VAR = new Set(), TIL_UCUS = new Map(), TIL_HAM = new Set();
@@ -3238,7 +3238,7 @@ const IC_IND = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4v
 function tdb() {
   return TIL_DB || (TIL_DB = new Promise((ok, no) => {
     try {
-      const r = indexedDB.open('iqra-tilavet-d', 1);
+      const r = indexedDB.open('iqra-tilavet-o', 1);
       r.onupgradeneeded = () => { try { r.result.createObjectStore('k'); } catch (e) {} };
       r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked'));
     } catch (e) { no(e); }
@@ -3272,7 +3272,7 @@ function tilIndir1(k, sinyal) {
   const p = (async () => {
     if (sinyal) await tilYokBekle();
     const l = tilKaynaklar(k, !!sinyal);
-    if (!l.length) TIL_SON_HATA = 'mcd yok';
+    if (!l.length) TIL_SON_HATA = 'mco yok';
     for (let i = 0; i < l.length; i++) {
       try {
         const r = await fetch(l[i], sinyal ? { signal: sinyal } : {});
@@ -3598,8 +3598,8 @@ document.addEventListener('click', ev => {
 }, true);
 addEventListener('pagehide', () => { if (PL && PL.studio && !PL.bitti) tilKaydet(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && PL && PL.studio && !PL.bitti) tilKaydet(); });
-/* Sürüm 14: tok ve sıcak mücevved kayıtlara geçildi; eski kayıtlar (iqra-tilavet: ham mücevved, -m: murattal, -y: minare, -c: Sürüm 12 mücevved) telefondan silinir */
-if (B.studio) { try { ['iqra-tilavet', 'iqra-tilavet-m', 'iqra-tilavet-y', 'iqra-tilavet-c', 'iqra-tilavet-s'].forEach(n => indexedDB.deleteDatabase(n)); } catch (e) {} setTimeout(() => tilVarYukle().then(() => tilDevamKur(2500)), 400);
+/* Sürüm 14: tok ve sıcak mücevved kayıtlara geçildi; eski kayıtlar (iqra-tilavet: ham mücevved, -m: murattal, -y: minare, -c: Sürüm 12, -s: Sürüm 14, -d: Sürüm 14.2) telefondan silinir */
+if (B.studio) { try { ['iqra-tilavet', 'iqra-tilavet-m', 'iqra-tilavet-y', 'iqra-tilavet-c', 'iqra-tilavet-s', 'iqra-tilavet-d'].forEach(n => indexedDB.deleteDatabase(n)); } catch (e) {} setTimeout(() => tilVarYukle().then(() => tilDevamKur(2500)), 400);
   addEventListener('online', () => tilDevamKur(1500));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tilDevamKur(1500); }); }
 
