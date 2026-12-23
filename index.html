@@ -663,7 +663,7 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
 .rgo .rtx { min-width: 0; }
 .rgo small { display: block; color: var(--accent); font-weight: 600; font-size: 0.84rem; line-height: 1.25; }
 .rgo b { display: block; font-family: var(--serif); font-weight: 600; font-size: 0.98rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-body.docked main { padding-bottom: calc(var(--gz) + 116px + env(safe-area-inset-bottom, 0px)); }
+body.docked #main { padding-bottom: calc(var(--gz) + 116px + env(safe-area-inset-bottom, 0px)); }
 
 /* ---------- Alt gezinme çubuğu: Önceki · Bölümler · Sonraki ---------- */
 .gez { position: fixed; left: 0; right: 0; bottom: 0; z-index: 14; background: var(--surface); border-top: 1px solid var(--rule);
@@ -731,6 +731,14 @@ body.yukl::after { content: ''; position: fixed; top: 0; left: 0; right: 0; heig
 .tileq span { font-weight: 600; }
 .tileq input { width: 100%; accent-color: var(--accent); min-height: 32px; }
 .tileq output { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>
+<style>
+body.docked #main { padding-bottom: calc(var(--gz) + var(--ph, 61px) + 40px + env(safe-area-inset-bottom, 0px)); }
+body.ikidock #main { padding-bottom: calc(var(--gz) + var(--ph, 61px) + 110px + env(safe-area-inset-bottom, 0px)); }
+#player:not([hidden]) ~ #resume { bottom: calc(var(--gz) + var(--ph, 61px) + env(safe-area-inset-bottom, 0px)); }
+#reader:not([hidden]) ~ .toast { bottom: calc(var(--gz) + var(--ph, 0px) + 14px + env(safe-area-inset-bottom, 0px)); }
+body.ikidock #reader:not([hidden]) ~ .toast { bottom: calc(var(--gz) + var(--ph, 0px) + 82px + env(safe-area-inset-bottom, 0px)); }
+#player.hazir #pl-stop { visibility: hidden; }
 </style>
 </head>
 <body>
@@ -872,7 +880,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14.6", "yapim": "22 Aralık 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 8, 15, 22, 27, 30, 33, 37, 41, 45, 49, 53, 56, 59, 62, 65, 69, 73, 78, 82, 86, 90, 94, 98, 102, 106, 110, 114, 119, 124, 128, 132, 137, 142, 148, 153, 158, 164, 169, 173, 178, 184, 189, 194, 199, 205, 211, 216, 220, 226, 231, 237, 242, 247, 253, 259, 266, 271, 277, 286, 293, 301, 309, 316, 321, 327, 335, 343, 352, 365, 379], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
+const B = {"surum": "14.7", "yapim": "23 Aralık 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 8, 15, 22, 27, 30, 33, 37, 41, 45, 49, 53, 56, 59, 62, 65, 69, 73, 78, 82, 86, 90, 94, 98, 102, 106, 110, 114, 119, 124, 128, 132, 137, 142, 148, 153, 158, 164, 169, 173, 178, 184, 189, 194, 199, 205, 211, 216, 220, 226, 231, 237, 242, 247, 253, 259, 266, 271, 277, 286, 293, 301, 309, 316, 321, 327, 335, 343, 352, 365, 379], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -1179,6 +1187,7 @@ function render() {
   }
   $('#govde').innerHTML = h; RENDERED_KI = KI; kalinanIsaret(); donusGoster();
   renderNav(); syncSpeechUi(); measure(); ilerlemeGuncelle();
+  if (CUBUK && !document.getElementById(CUBUK.id)) CUBUK = null; cubukYaz(); cubukPlanla();
 }
 /* Sürüm 330: bölüm açılınca, bir önceki okumada kalınan yerin üstüne "Kaldığın yer" işareti konur (okudukça yer değişir, işaret o oturumda sabit kalır) */
 let ISARET = null;   // aynı bölüm yeniden çizilince (yazı boyutu, işaretleme) işaret yerinden oynamasın
@@ -1271,7 +1280,9 @@ function showReader(i) {
   else if (donus) { const y = READER_Y; requestAnimationFrame(() => { scrollTo({ top: y }); ilerlemeGuncelle(); }); }
   else if (!same) { scrollTo({ top: 0 }); offerResume(); }
   donusGoster();
+  cubukDon();
 }
+function cubukDon() { cubukYaz(); cubukPlanla(); }
 function geri() { if (location.hash && location.hash !== '#') location.replace('#'); else showHome(); }
 function sayfaAc(ad) {
   if (location.hash === '#' + ad) return route();
@@ -2706,7 +2717,7 @@ function finishSpeech() {
 }
 
 function togglePause() {
-  if (!PL) return;
+  if (!PL) return cubukBaslat();
   clearTimeout(SES_BEKCI); clearTimeout(SES_DEVAM_T);
   PL.paused = !PL.paused; PL.token = ++TOKEN;
   if (PL.paused && PL.studio && STUDIO.a) { PL.basSn = STUDIO.a.currentTime || 0; PL.basI = PL.i; tilKaydet(PL.basSn); }
@@ -2723,7 +2734,7 @@ function togglePause() {
 }
 
 function step(d) {
-  if (!PL) return;
+  if (!PL) return cubukAdim(d);
   const n = PL.i + d; if (n < 0 || n >= PL.items.length) return;
   clearTimeout(SES_BEKCI); clearTimeout(SES_DEVAM_T);
   const busy = false;
@@ -2733,15 +2744,79 @@ function step(d) {
   if (busy) setTimeout(() => konusSiradaki(tok), 90); else konusSiradaki(tok);
 }
 
+/* Sürüm 14.7: ses çubuğu okuma sayfasında hep altta durur. Çalmazken (PL yok) CUBUK ekrandaki ayeti tutar;
+   sabit: ⏮ ⏭ ya da ■ ile seçilen ayet, okur sayfayı belirgin kaydırana dek öyle kalır. */
+let CUBUK = null, CUBUK_T = 0;
+const cubukEtiket = id => id === 'bsm' ? 'Besmele' : (no => no + '. ayet')(+id.slice(2));
+const cubukAyetler = () => [...$('#govde').querySelectorAll('#bsm, .verse')];
+function cubukAlan() {
+  const ust = $('#bar').getBoundingClientRect().bottom, alt = innerHeight - $('#gez').offsetHeight - $('#player').offsetHeight;
+  return { ust, alt, boy: Math.max(1, alt - ust) };
+}
+/* Okunan ayet: başı ekranın üst yarısında görünen ilk ayet; yoksa içinde bulunulan (uzun ayet ya da açık tefsir) ayet */
+function ekranAyeti() {
+  const l = cubukAyetler(); if (!l.length) return '';
+  const { ust, boy } = cubukAlan(); let id = l[0].id;
+  for (const e of l) {
+    const y = e.getBoundingClientRect().top;
+    if (y > ust + boy / 2) break;
+    id = e.id; if (y >= ust - 12) break;
+  }
+  return id;
+}
+function cubukYaz() {
+  if (PL || VIEW !== 'reader' || RENDERED_KI !== KI) return;
+  const l = cubukAyetler(), p = $('#player'); if (!l.length) { p.hidden = true; return dockPad(); }
+  const e = CUBUK && CUBUK.sabit && document.getElementById(CUBUK.id);
+  let kal = false;
+  if (e) {
+    if (Date.now() < CUBUK.bek) { CUBUK.y = scrollY; kal = true; }
+    else { const r = e.getBoundingClientRect(), a = cubukAlan(); kal = r.bottom > a.ust + 8 && r.top < a.alt - 8 && Math.abs(scrollY - CUBUK.y) < a.boy * 0.3; }
+  }
+  if (!kal) CUBUK = { id: ekranAyeti() };
+  const i = l.findIndex(x => x.id === CUBUK.id), t = $('#pl-toggle'), ad = `${K.ad} · ${cubukEtiket(CUBUK.id)}`;
+  if (!p.classList.contains('hazir') || p.hidden) {
+    p.classList.add('hazir'); p.hidden = false; tilCubuk(null);
+    $('#pl-ust').textContent = 'Buradan dinle'; t.innerHTML = ICON.play;
+    document.documentElement.style.setProperty('--ph', p.offsetHeight + 'px');
+  }
+  if ($('#pl-label').textContent !== ad) $('#pl-label').textContent = ad;
+  t.setAttribute('aria-label', 'Buradan dinle: ' + ad); t.title = 'Buradan dinle';
+  $('#pl-prev').disabled = i <= 0; $('#pl-next').disabled = i >= l.length - 1;
+  dockPad();
+}
+function cubukPlanla() { if (!PL && !CUBUK_T) CUBUK_T = setTimeout(() => { CUBUK_T = 0; cubukYaz(); }, 110); }
+function cubukSec(id, ms) {
+  CUBUK = { id, sabit: true, bek: Date.now() + ms, y: scrollY };
+  setTimeout(cubukPlanla, ms + 30);
+}
+function cubukBaslat() {
+  cubukYaz(); if (!CUBUK) return play();
+  const id = CUBUK.id, y = tilOku(), v = id === 'bsm' ? 0 : +id.slice(2);
+  play(id, false, y && y.s === K.sure && (y.v | 0) === v ? y.sn : 0);
+}
+function cubukAdim(d) {
+  const l = cubukAyetler(), e = l[l.findIndex(x => CUBUK && x.id === CUBUK.id) + d]; if (!e) return;
+  cubukSec(e.id, 900); goTo(e.id, true); cubukYaz();
+}
+addEventListener('scroll', cubukPlanla, { passive: true });
+addEventListener('resize', cubukPlanla);
+/* okur ⏮ ⏭ ile gidilen yere varmadan kendisi kaydırırsa onun kaydırması sayılır */
+const cubukEl = e => { if (CUBUK && CUBUK.sabit && Date.now() < CUBUK.bek && !(e.target.closest && e.target.closest('.dock'))) { CUBUK.bek = 0; CUBUK.y = scrollY; cubukPlanla(); } };
+addEventListener('touchstart', cubukEl, { passive: true });
+addEventListener('wheel', cubukEl, { passive: true });
+try { new ResizeObserver(cubukPlanla).observe($('#govde')); } catch (e) {}
+
 function stopSpeech() {
   clearTimeout(SES_BEKCI); clearTimeout(SES_DEVAM_T);
   ekranKilidiBirak();
   if (!PL) return;
   if (PL.studio && !PL.bitti && STUDIO.a && !STUDIO.a.paused) tilKaydet();
+  const dur = PL.items[PL.i]; if (dur) cubukSec(dur.id, 0);
   PL = null; AKTIF_U = null; TOKEN++; studioDur();
   try { SYN.cancel(); } catch (e) {}
   document.querySelectorAll('.speaking').forEach(e => e.classList.remove('speaking'));
-  $('#player').hidden = true; dockPad(); syncSpeechUi(); donusGoster(); medyaOturumuGuncelle();
+  $('#player').classList.remove('hazir'); cubukYaz(); dockPad(); syncSpeechUi(); donusGoster(); medyaOturumuGuncelle();
 }
 
 function markSpeaking(a, follow) {
@@ -2765,6 +2840,7 @@ function markSpeaking(a, follow) {
 
 function updatePlayer() {
   if (!PL) return;
+  $('#player').classList.remove('hazir');
   const it = PL.items[PL.i], t = $('#pl-toggle');
   $('#pl-ust').textContent = PL.paused ? 'Duraklatıldı' : (PL.sadeceYerel ? 'Sesli okuma · çevrimdışı' : 'Sesli okuma');
   if (PL.studio && !PL.paused) $('#pl-ust').textContent = STUDIO_AD;
@@ -2781,7 +2857,9 @@ function syncSpeechUi() {
   b.classList.toggle('on', on);
   b.innerHTML = (on ? ICON.stop : ICON.play) + `<span>${on ? 'Durdur' : 'Dinle'}</span>`;
 }
-function dockPad() { document.body.classList.toggle('docked', !$('#player').hidden || !$('#resume').hidden); }
+function dockPad() {
+  document.body.classList.toggle('ikidock', !$('#player').hidden && !$('#resume').hidden);
+  document.body.classList.toggle('docked', !$('#player').hidden || !$('#resume').hidden); }
 
 /* Kaldığın yer: her kesitte en son görülen yer bu cihazda saklanır */
 let YER = {}; try { YER = JSON.parse(store.get('hol-yer') || '{}') || {}; } catch (e) { YER = {}; }

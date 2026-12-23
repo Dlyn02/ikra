@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 14.6 (22 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
+iqra · İkra – Sürüm 14.7 (23 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -14,7 +14,7 @@ Sayfalar
   diller.html beş dilin karşılama sayfası (paylaşmak için: …/ikra/diller.html)
   veri/       Türkçe veri;  veri/de, veri/en, veri/ru, veri/fr öteki diller
 
-Sürüm 14.6: tilavetin sesi özgün kayıttaki doğal hâline getirildi; eklenmiş yankı kaldırıldı, boğuk kalan kayıtlar netleştirildi.
+Sürüm 14.7: ses çubuğu okuma sayfasında hep altta durur; ▶ ekranda okunan ayetten başlatır, en üste çıkmak gerekmez.
 Mealler ve tefsir aynıdır.
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvamında master, değişken hızlı MP3, ortalama 150 kbps)
@@ -24,6 +24,7 @@ Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvam
   Uğultu temizlendi. Özgün kaydı boğuk olan sureler (başta Fâtiha) netleştirildi; çok kısık okunan ayetler biraz daha işitilir.
   Ses ayarı: Ayarlar › Ses ayarı (Sıcaklık −5…+5, 0 kaydın kendi tonu; Bas, Ses, Tiz; hazır tonlar Düz, Sıcak, Net, Derin);
   telefonda her kayda uygulanır.
+  Ses çubuğu okuma sayfasında çalmazken de altta durur ve ekrandaki ayeti gösterir: ▶ oradan başlatır, ⏮ ⏭ ayet seçer.
   Tilavet kaldığı ayetten ve saniyeden sürer; ana sayfadaki "Tilavete devam et" ve ayet menüsündeki "Buradan dinle" de kullanılabilir.
   İnternetsiz: dinlenen her ayet telefonda saklanır. Ayarlar › Tilavet bölümünden bir sure, 30. cüz, bir sure aralığı ya da
   tamamı indirilebilir; indirilenler iPhone'da da Android'de de internetsiz çalar.
