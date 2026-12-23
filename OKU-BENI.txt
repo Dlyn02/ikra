@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 14.7 (23 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
+iqra · İkra – Sürüm 14.8 (23 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -15,6 +15,7 @@ Sayfalar
   veri/       Türkçe veri;  veri/de, veri/en, veri/ru, veri/fr öteki diller
 
 Sürüm 14.7: ses çubuğu okuma sayfasında hep altta durur; ▶ ekranda okunan ayetten başlatır, en üste çıkmak gerekmez.
+Sürüm 14.8: sure adı uzun da olsa çubukta ayet numarası kesilmeden görünür.
 Mealler ve tefsir aynıdır.
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvamında master, değişken hızlı MP3, ortalama 150 kbps)

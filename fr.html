@@ -878,7 +878,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14.7", "yapim": "23 décembre 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 30, 32, 34, 36, 38, 40, 43, 45, 47, 49, 51, 52, 54, 56, 58, 60, 63, 66, 68, 69, 73, 87, 103, 124, 140, 155, 182, 202, 223, 250, 282], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
+const B = {"surum": "14.8", "yapim": "23 décembre 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 30, 32, 34, 36, 38, 40, 43, 45, 47, 49, 51, 52, 54, 56, 58, 60, 63, 66, 68, 69, 73, 87, 103, 124, 140, 155, 182, 202, 223, 250, 282], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -2775,6 +2775,22 @@ function ekranAyeti() {
   }
   return id;
 }
+/* Sürüm 14.8: sure adı uzunsa ayet numarası kesilmesin ("Al-Mumtaḥana · Vers…"): sığmayınca ad ve numara, o da sığmazsa sure:ayet yazılır.
+   Yazı tipi sonradan yüklenince ve ekran dönünce yeniden ölçülür. */
+let ETIKET_KISA = [];
+function etiketOlc() {
+  const l = $('#pl-label'); if (!l || l.dataset.ad === undefined) return;
+  l.dataset.w = String(l.clientWidth); l.textContent = l.dataset.ad;
+  const sigar = () => { const r = document.createRange(); r.selectNodeContents(l); return l.scrollWidth <= l.clientWidth && r.getBoundingClientRect().width <= l.getBoundingClientRect().width; };
+  for (const x of ETIKET_KISA) { if (sigar()) break; l.textContent = x; }
+}
+function etiketSigdir(ad, no) {
+  const l = $('#pl-label');
+  if (l.dataset.ad === ad && l.dataset.w === String(l.clientWidth)) return;
+  l.dataset.ad = ad; ETIKET_KISA = no ? [`${K.ad} · ${no}`, `${K.sure}:${no}`] : []; etiketOlc();
+}
+addEventListener('resize', etiketOlc);
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', etiketOlc);
 function cubukYaz() {
   if (PL || VIEW !== 'reader' || RENDERED_KI !== KI) return;
   const l = cubukAyetler(), p = $('#player'); if (!l.length) { p.hidden = true; return dockPad(); }
@@ -2791,7 +2807,7 @@ function cubukYaz() {
     $('#pl-ust').textContent = 'Écouter à partir d’ici'; t.innerHTML = ICON.play;
     document.documentElement.style.setProperty('--ph', p.offsetHeight + 'px');
   }
-  if ($('#pl-label').textContent !== ad) $('#pl-label').textContent = ad;
+  etiketSigdir(ad, CUBUK.id === 'bsm' ? 0 : +CUBUK.id.slice(2));
   t.setAttribute('aria-label', 'Écouter à partir d’ici: ' + ad); t.title = 'Écouter à partir d’ici';
   $('#pl-prev').disabled = i <= 0; $('#pl-next').disabled = i >= l.length - 1;
   dockPad();
@@ -2855,7 +2871,7 @@ function updatePlayer() {
   const it = PL.items[PL.i], t = $('#pl-toggle');
   $('#pl-ust').textContent = PL.paused ? 'En pause' : (PL.sadeceYerel ? 'Lecture à voix haute · hors ligne' : 'Lecture à voix haute');
   if (PL.studio && !PL.paused) $('#pl-ust').textContent = STUDIO_AD;
-  $('#pl-label').textContent = `${K.ad} · ${it.label}`;
+  etiketSigdir(`${K.ad} · ${it.label}`, it.id === 'bsm' ? 0 : it.v);
   t.innerHTML = PL.paused ? ICON.play : ICON.pause;
   t.setAttribute('aria-label', PL.paused ? 'Reprendre' : 'Pause'); t.title = t.getAttribute('aria-label');
   $('#pl-prev').disabled = PL.i === 0; $('#pl-next').disabled = PL.i >= PL.items.length - 1;
