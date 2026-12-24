@@ -750,7 +750,7 @@ body.ikidock #reader:not([hidden]) ~ .toast { bottom: calc(var(--gz) + var(--ph,
 .besmele { text-align: left; margin: 0 0 20px var(--kol); text-wrap: pretty; }
 .verse { grid-template-columns: var(--daire) minmax(0, 1fr); gap: var(--ara); }
 .izah { padding-left: var(--kol); }
-.acrow, .kokler, .kokwrap, .kalinan, .verse + .kalinan, .kalinan.ayet, .note-foot { margin-left: var(--kol); }
+.acrow, .kokler, .kokwrap, .kalinan, .verse + .kalinan, .kalinan.ayet { margin-left: var(--kol); }
 /* uzun kök dizisi alt satıra iner, tek kök bölünmez: sayfa yana kaymaz */
 .kk .kkok { white-space: normal; } .kkok .kr { white-space: nowrap; }
 .verse p, .besmele p, .alt, .izah, .kk p { overflow-wrap: break-word; }
@@ -842,7 +842,6 @@ body.ikidock #reader:not([hidden]) ~ .toast { bottom: calc(var(--gz) + var(--ph,
 
 <main id="main"><article id="govde"></article>
   <nav class="bnav" id="bnav" hidden></nav>
-  <p class="note-foot" id="dip"></p>
 </main>
 
 <nav class="gez" id="gez" aria-label="Переход между разделами">
@@ -906,7 +905,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14.12", "yapim": "24 декабря 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 6, 9, 13, 16, 18, 20, 23, 25, 28, 30, 33, 36, 39, 43, 46, 49, 52, 55, 57, 59, 61, 64, 67, 69, 71, 74, 76, 78, 80, 83, 86, 88, 90, 92, 94, 96, 98, 101, 103, 105, 107, 110, 112, 115, 117, 119, 123, 127, 128, 129, 130, 132, 135, 138, 142, 146, 152, 156, 160, 164, 168, 169, 171, 174, 178, 181, 184, 189, 193, 197, 203, 208, 215, 220, 226, 232, 237, 241, 247, 257, 269, 276, 283, 290, 297, 304, 310, 315, 323, 332, 343, 355, 371, 389], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
+const B = {"surum": "14.13", "yapim": "24 декабря 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 6, 9, 13, 16, 18, 20, 23, 25, 28, 30, 33, 36, 39, 43, 46, 49, 52, 55, 57, 59, 61, 64, 67, 69, 71, 74, 76, 78, 80, 83, 86, 88, 90, 92, 94, 96, 98, 101, 103, 105, 107, 110, 112, 115, 117, 119, 123, 127, 128, 129, 130, 132, 135, 138, 142, 146, 152, 156, 160, 164, 168, 169, 171, 174, 178, 181, 184, 189, 193, 197, 203, 208, 215, 220, 226, 232, 237, 241, 247, 257, 269, 276, 283, 290, 297, 304, 310, 315, 323, 332, 343, 355, 371, 389], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -1165,8 +1164,6 @@ function render() {
   $('#h-ust').textContent = `Сура ${K.sure} · ${K.aralik.includes('-') ? 'Аяты' : 'Аят'} ${K.aralik.replace('-', '–')}`;
   $('#h-ad').textContent = K.ad;
   $('#btn-kesit').setAttribute('aria-label', 'Выбрать раздел: ' + K.ad + ' ' + K.aralik);
-  const f = D.fasikuller.find(x => x.no === K.fasikul);
-  $('#dip').textContent = `${D.eser} · ${f.ad}: ${f.kapsam} · выпуск ${B.surum}`;
   /* Sürüm 345 (kullanıcının 8 Aralık isteği): en üstteki yazı bölümün başlığıdır; aynı başlık aşağıda ikinci kez yazılmaz */
   const B0 = K.bolumler[0];
   let h = B0 ? `<p class="alt" id="alt">${esc(B0.no)}: ${esc(B0.baslik)}<span class="alt-ar">${B0.aralik.includes('-') ? 'Аяты' : 'Аят'} ${esc(B0.aralik.replace('-', '–'))}</span></p>`
