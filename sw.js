@@ -1,9 +1,9 @@
-/* iqra · İkra – Holistik Meal ve Tefsir · Çevrimdışı Servis Çalışanı (PWA) · Sürüm 15.2 (çok dilli)
+/* iqra · İkra – Holistik Meal ve Tefsir · Çevrimdışı Servis Çalışanı (PWA) · Sürüm 15.3 (çok dilli)
    - Sürüm 9.6: kurulumda yalnız index.html, manifest'ler ve küçük simgeler alınır (ilk açılışta okunacak sureyle yarışmasın);
      açılan sayfa kendi dilini bildirir, arka planda önce o dilin sayfası, sonra o dilin sure paketleri, en son öteki dillerin sayfaları ikişerli indirilir
    - İndirmeler 'no-cache' ile yapılır: tarayıcıda duran dosya değişmemişse sunucu yalnız "değişmedi" (304) der, dosya yeniden inmez
    - audio_xx/ stüdyo ses kayıtları önbelleğe alınmaz ve servis çalışanından geçmez (iOS aralık istekleri) */
-const ONBELLEK = 'holistik-meal-v15.2';
+const ONBELLEK = 'holistik-meal-v15.3';
 const FONT_ONBELLEK = 'holistik-meal-fontlar';
 const ONCEDEN = [
   'index.html',
