@@ -905,7 +905,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "15.1", "yapim": "25 décembre 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 44, 46, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 62, 64, 66, 68, 69, 70, 74, 85, 96, 110, 127, 138, 146, 168, 187, 203, 217, 234, 254, 281], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
+const B = {"surum": "15.2", "yapim": "25 décembre 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 44, 46, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 62, 64, 66, 68, 69, 70, 74, 85, 96, 110, 127, 138, 146, 168, 187, 203, 217, 234, 254, 281], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -1680,7 +1680,7 @@ const GORUS_TUR = [['oneri', 'Suggestion'], ['hata', 'Signaler une erreur'], ['m
 let GORUS_GIDIYOR = false, GORUS_IZIN_YOK = false;
 function gorusCiz() {
   const tas = store.get('hol-gorus-taslak') || '', tur = store.get('hol-gorus-tur') || '';
-  $('#p-govde').innerHTML = `<p class="pintro">Écrivez ce que vous pensez de la traduction, de l’exégèse ou de l’application elle-même. Chaque message est lu ; vos corrections et suggestions trouvent leur place dans les versions suivantes. Votre message est visible par le propriétaire de l’application, avec le nom du compte avec lequel vous êtes connecté.</p>
+  $('#p-govde').innerHTML = `<p class="pintro">Écrivez ce que vous pensez de la traduction, de l’exégèse ou de l’application elle-même. Chaque message est lu ; vos corrections et suggestions trouvent leur place dans les versions suivantes. ${gorusSite() ? "Votre message est envoyé depuis votre propre adresse e-mail ; le propriétaire de l’application voit cette adresse et peut vous répondre." : "Votre message est visible par le propriétaire de l’application, avec le nom du compte avec lequel vous êtes connecté."}</p>
     <section class="pcard" id="gorus-bilgi"></section>
     <form class="gform" id="gorus-form" novalidate>
       <fieldset class="tur-sec"><legend class="setlbl">Sujet (facultatif)</legend><div class="chips">` +
@@ -1688,7 +1688,7 @@ function gorusCiz() {
       <label class="setlbl" for="gorus-metin">Votre message</label>
       <textarea class="fld" id="gorus-metin" maxlength="3000" rows="7" placeholder="Par exemple : il y a une coquille dans l’exégèse d’Al-Kahf 18:10.">${esc(tas)}</textarea>
       <div class="say-sat"><span class="ctx" id="gorus-say">${tas.length} / 3000</span></div>
-      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>Envoyer</span></button>
+      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>${gorusSite() ? "Envoyer par e-mail" : "Envoyer"}</span></button>
       <button class="bsec" type="button" id="gorus-kopya" hidden>${ICON.copy}<span>Copier le texte</span></button></div>
       <p class="durum" id="gorus-durum" role="status"></p>
     </form>
@@ -1704,6 +1704,7 @@ function gorusNeden() {
 function gorusBilgi() {
   const el = $('#gorus-bilgi'); if (!el) return;
   const gonder = $('#gorus-gonder'), kopya = $('#gorus-kopya');
+  if (gorusSite()) { gonder.hidden = kopya.hidden = false; el.innerHTML = '<p class="ctx">' + "Le bouton Envoyer par e-mail ouvre votre message, déjà prêt, dans votre application de messagerie ; quand vous y appuyez sur Envoyer, il part à l’adresse <a href=\"mailto:rdb02@icloud.com\">rdb02@icloud.com</a>. Si aucune application ne s’ouvre, vous pouvez copier le texte et écrire à cette adresse." + '</p>'; return; }
   if (BULUT.durum === 'baslangic' || BULUT.durum === 'baglaniyor') { el.innerHTML = '<p class="ctx">Préparation de la connexion pour l’envoi…</p>'; return; }
   if (BULUT.db && BULUT.uid && !GORUS_IZIN_YOK) {
     gonder.hidden = false; kopya.hidden = true;
@@ -1725,11 +1726,40 @@ async function gorusGecmis(liste) {
     const tur = (GORUS_TUR.find(([k]) => k === x.tur) || [])[1];
     return `<article><small>${esc(zamanYaz(+x.t || 0))}${tur ? ' · ' + esc(tur) : ''}</small><p>${esc(kisalt(x.metin, 400))}</p></article>`; }).join('') : '';
 }
+/* Web sitesinden gönderim: mesaj okurun kendi e-posta uygulamasında hazır açılır; göndermek okurun elindedir.
+   Site e-postanın gönderildiğini bilemez; bu yüzden "iletildi" denmez ve taslak silinmez. */
+const gorusSite = () => !claudeVar() && location.protocol !== 'file:';
+async function gorusEposta(metin) {
+  const konu = (GORUS_TUR.find(([k]) => k === store.get('hol-gorus-tur')) || [])[1];
+  const bas = 'mailto:rdb02@icloud.com?subject=' + encodeURIComponent('iqra' + (konu ? ' · ' + konu : ''));
+  const ek = '\n\n— iqra ' + B.surum + ' · ' + document.documentElement.lang;
+  const govde = x => '&body=' + encodeURIComponent((x + ek).replace(/\r?\n/g, '\r\n'));
+  let adres = bas + govde(metin);
+  const uzun = adres.length > (/Windows/.test(navigator.userAgent) ? 1900 : 8000);   // uzun adresi bazı e-posta uygulamaları keser ya da açmaz
+  if (uzun) {
+    try { await navigator.clipboard.writeText(metin); } catch (e) { panoya(metin, $('#gorus-durum'), ''); return; }
+    adres = bas + govde('');
+  }
+  let acildi = false;
+  const gor = () => { acildi = true; };
+  addEventListener('blur', gor); addEventListener('pagehide', gor); document.addEventListener('visibilitychange', gor);
+  const a = document.createElement('a'); a.href = adres; a.hidden = true; document.body.append(a); a.click(); a.remove();
+  await new Promise(r => setTimeout(r, 2000));
+  removeEventListener('blur', gor); removeEventListener('pagehide', gor); document.removeEventListener('visibilitychange', gor);
+  if (uzun) durumYaz('#gorus-durum', "Votre message est trop long pour être ajouté automatiquement à l’e-mail ; il a été copié. Collez-le dans l’e-mail qui s’est ouvert et envoyez-le. Si aucun e-mail ne s’est ouvert, écrivez à rdb02@icloud.com.");
+  else if (acildi) durumYaz('#gorus-durum', "Votre application de messagerie s’est ouverte. Le message sera transmis lorsque vous y appuierez sur Envoyer.");
+  else durumYaz('#gorus-durum', "Aucune application de messagerie ne s’est ouverte. Vous pouvez copier le texte et l’envoyer vous-même à rdb02@icloud.com ; votre texte est toujours là.", true);
+}
 async function gorusGonder() {
   if (GORUS_GIDIYOR) return;
   const ta = $('#gorus-metin'), btn = $('#gorus-gonder'); if (!ta) return;
   const metin = ta.value.trim();
   if (metin.length < 3) { durumYaz('#gorus-durum', 'Écrivez quelques mots avant d’envoyer.', true); ta.focus(); return; }
+  if (gorusSite()) {
+    GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', '');
+    try { await gorusEposta(metin); } finally { GORUS_GIDIYOR = false; btn.disabled = false; }
+    return;
+  }
   GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', 'Envoi…');
   await bulutBaslat();
   if (!BULUT.db || !BULUT.uid) {
@@ -1855,7 +1885,7 @@ function gizlilikCiz() {
     <p><b>2.3. Données d’achat et d’abonnement.</b> L’achat d’iqra, les achats intégrés et les abonnements sont effectués exclusivement via les systèmes de paiement de l’Apple App Store ou du Google Play Store. Vos données de carte bancaire, de compte bancaire ou de facturation ne sont ni collectées, ni vues, ni conservées par le responsable du traitement.</p>
     <p>Le responsable du traitement ne traite que des données de vérification limitées fournies par la boutique, telles que l’identifiant de la transaction, l’état de l’abonnement, la date d’achat et la durée de validité, uniquement pour vérifier votre droit d’accès au contenu numérique acheté et pour remplir les obligations comptables légales.</p>
     ${HS('Exécution d’un contrat (RGPD art.\u00a06, par.\u00a01, point b\u00a0; KVKK art.\u00a05, al.\u00a02, c) et obligations légales de conservation fiscales et commerciales (RGPD art.\u00a06, par.\u00a01, point c\u00a0; KVKK art.\u00a05, al.\u00a02, ç).')}
-    <p><b>2.4. Avis, suggestions et demandes d’assistance.</b> Le message que vous envoyez depuis la page Avis et suggestions ou par e-mail, le sujet choisi, l’heure d’envoi et vos coordonnées sont traités uniquement pour répondre à votre demande, résoudre des problèmes techniques et améliorer iqra. Un message envoyé depuis la page Avis et suggestions est enregistré avec une identité liée au compte avec lequel vous êtes connecté et n’est pas anonyme\u00a0; le responsable du traitement voit le message avec le nom d’affichage de votre compte. Nous vous recommandons de ne pas inclure d’informations privées dans votre message.</p>
+    <p><b>2.4. Avis, suggestions et demandes d’assistance.</b> Le message que vous envoyez depuis la page Avis et suggestions ou par e-mail, le sujet choisi, l’heure d’envoi et vos coordonnées sont traités uniquement pour répondre à votre demande, résoudre des problèmes techniques et améliorer iqra. Dans la version en ligne, un message envoyé depuis la page Avis et suggestions est enregistré avec une identité liée au compte avec lequel vous êtes connecté et n’est pas anonyme\u00a0; le responsable du traitement voit le message avec le nom d’affichage de votre compte. Depuis le site web et la version installée sur un téléphone, vous envoyez votre message avec votre propre application de messagerie ; le responsable du traitement voit votre adresse e-mail et le nom affiché dans votre e-mail. Nous vous recommandons de ne pas inclure d’informations privées dans votre message.</p>
     ${HS('Traitement de votre demande et intérêt légitime (RGPD art.\u00a06, par.\u00a01, points b et f\u00a0; KVKK art.\u00a05, al.\u00a02, f).')}
     <p><b>2.5. Journaux techniques d’accès et de sécurité.</b> Afin d’assurer un fonctionnement sûr et ininterrompu et de prévenir les abus, les services qui hébergent iqra peuvent, comme tout serveur web, conserver brièvement des journaux techniques minimaux, tels que l’heure de connexion, le fichier demandé, le type de navigateur et l’adresse IP. Le responsable du traitement peut tout au plus en tirer des nombres de visites agrégés et ne cherche pas à identifier quiconque à partir de ces journaux.</p>
     ${HS('Intérêt légitime à la sécurité du système et à la continuité du service (RGPD art.\u00a06, par.\u00a01, point f\u00a0; KVKK art.\u00a05, al.\u00a02, f).')}

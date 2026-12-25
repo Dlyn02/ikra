@@ -905,7 +905,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "15.1", "yapim": "25 de diciembre de 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 5, 10, 15, 19, 22, 26, 29, 32, 34, 37, 41, 45, 49, 53, 58, 62, 65, 69, 73, 77, 80, 83, 85, 87, 89, 92, 94, 96, 98, 100, 103, 108, 114, 120, 124, 128, 134, 139, 142, 145, 150, 157, 162, 166, 169, 176, 190, 196, 204, 210, 216, 225, 238, 262], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
+const B = {"surum": "15.2", "yapim": "25 de diciembre de 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 5, 10, 15, 19, 22, 26, 29, 32, 34, 37, 41, 45, 49, 53, 58, 62, 65, 69, 73, 77, 80, 83, 85, 87, 89, 92, 94, 96, 98, 100, 103, 108, 114, 120, 124, 128, 134, 139, 142, 145, 150, 157, 162, 166, 169, 176, 190, 196, 204, 210, 216, 225, 238, 262], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -1680,7 +1680,7 @@ const GORUS_TUR = [['oneri', 'Sugerencia'], ['hata', 'Avisar de un error'], ['me
 let GORUS_GIDIYOR = false, GORUS_IZIN_YOK = false;
 function gorusCiz() {
   const tas = store.get('hol-gorus-taslak') || '', tur = store.get('hol-gorus-tur') || '';
-  $('#p-govde').innerHTML = `<p class="pintro">Escriba lo que piensa de la traducción, de la exégesis o de la propia aplicación. Todos los mensajes se leen; sus correcciones y sugerencias encuentran su lugar en las versiones siguientes. El propietario de la aplicación ve su mensaje con el nombre de la cuenta con la que ha iniciado sesión.</p>
+  $('#p-govde').innerHTML = `<p class="pintro">Escriba lo que piensa de la traducción, de la exégesis o de la propia aplicación. Todos los mensajes se leen; sus correcciones y sugerencias encuentran su lugar en las versiones siguientes. ${gorusSite() ? "Su mensaje se envía desde su propia dirección de correo; el propietario de la aplicación ve esa dirección y puede responderle." : "El propietario de la aplicación ve su mensaje con el nombre de la cuenta con la que ha iniciado sesión."}</p>
     <section class="pcard" id="gorus-bilgi"></section>
     <form class="gform" id="gorus-form" novalidate>
       <fieldset class="tur-sec"><legend class="setlbl">Tema (opcional)</legend><div class="chips">` +
@@ -1688,7 +1688,7 @@ function gorusCiz() {
       <label class="setlbl" for="gorus-metin">Su mensaje</label>
       <textarea class="fld" id="gorus-metin" maxlength="3000" rows="7" placeholder="Por ejemplo: hay una errata en la exégesis de Al-Kahf 18:10.">${esc(tas)}</textarea>
       <div class="say-sat"><span class="ctx" id="gorus-say">${tas.length} / 3000</span></div>
-      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>Enviar</span></button>
+      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>${gorusSite() ? "Enviar por correo" : "Enviar"}</span></button>
       <button class="bsec" type="button" id="gorus-kopya" hidden>${ICON.copy}<span>Copiar el texto</span></button></div>
       <p class="durum" id="gorus-durum" role="status"></p>
     </form>
@@ -1704,6 +1704,7 @@ function gorusNeden() {
 function gorusBilgi() {
   const el = $('#gorus-bilgi'); if (!el) return;
   const gonder = $('#gorus-gonder'), kopya = $('#gorus-kopya');
+  if (gorusSite()) { gonder.hidden = kopya.hidden = false; el.innerHTML = '<p class="ctx">' + "El botón Enviar por correo abre su mensaje, ya preparado, en su aplicación de correo; al pulsar Enviar allí, llega a <a href=\"mailto:rdb02@icloud.com\">rdb02@icloud.com</a>. Si no se abre ninguna aplicación, puede copiar el texto y escribir a esta dirección." + '</p>'; return; }
   if (BULUT.durum === 'baslangic' || BULUT.durum === 'baglaniyor') { el.innerHTML = '<p class="ctx">Preparando la conexión para el envío…</p>'; return; }
   if (BULUT.db && BULUT.uid && !GORUS_IZIN_YOK) {
     gonder.hidden = false; kopya.hidden = true;
@@ -1725,11 +1726,40 @@ async function gorusGecmis(liste) {
     const tur = (GORUS_TUR.find(([k]) => k === x.tur) || [])[1];
     return `<article><small>${esc(zamanYaz(+x.t || 0))}${tur ? ' · ' + esc(tur) : ''}</small><p>${esc(kisalt(x.metin, 400))}</p></article>`; }).join('') : '';
 }
+/* Web sitesinden gönderim: mesaj okurun kendi e-posta uygulamasında hazır açılır; göndermek okurun elindedir.
+   Site e-postanın gönderildiğini bilemez; bu yüzden "iletildi" denmez ve taslak silinmez. */
+const gorusSite = () => !claudeVar() && location.protocol !== 'file:';
+async function gorusEposta(metin) {
+  const konu = (GORUS_TUR.find(([k]) => k === store.get('hol-gorus-tur')) || [])[1];
+  const bas = 'mailto:rdb02@icloud.com?subject=' + encodeURIComponent('iqra' + (konu ? ' · ' + konu : ''));
+  const ek = '\n\n— iqra ' + B.surum + ' · ' + document.documentElement.lang;
+  const govde = x => '&body=' + encodeURIComponent((x + ek).replace(/\r?\n/g, '\r\n'));
+  let adres = bas + govde(metin);
+  const uzun = adres.length > (/Windows/.test(navigator.userAgent) ? 1900 : 8000);   // uzun adresi bazı e-posta uygulamaları keser ya da açmaz
+  if (uzun) {
+    try { await navigator.clipboard.writeText(metin); } catch (e) { panoya(metin, $('#gorus-durum'), ''); return; }
+    adres = bas + govde('');
+  }
+  let acildi = false;
+  const gor = () => { acildi = true; };
+  addEventListener('blur', gor); addEventListener('pagehide', gor); document.addEventListener('visibilitychange', gor);
+  const a = document.createElement('a'); a.href = adres; a.hidden = true; document.body.append(a); a.click(); a.remove();
+  await new Promise(r => setTimeout(r, 2000));
+  removeEventListener('blur', gor); removeEventListener('pagehide', gor); document.removeEventListener('visibilitychange', gor);
+  if (uzun) durumYaz('#gorus-durum', "Su mensaje es demasiado largo para añadirlo automáticamente al correo, así que se ha copiado. Péguelo en el correo que se ha abierto y envíelo. Si no se ha abierto ningún correo, escriba a rdb02@icloud.com.");
+  else if (acildi) durumYaz('#gorus-durum', "Se ha abierto su aplicación de correo. El mensaje se entregará cuando pulse Enviar allí.");
+  else durumYaz('#gorus-durum', "No se ha abierto ninguna aplicación de correo. Puede copiar el texto y enviarlo a rdb02@icloud.com; su texto sigue aquí.", true);
+}
 async function gorusGonder() {
   if (GORUS_GIDIYOR) return;
   const ta = $('#gorus-metin'), btn = $('#gorus-gonder'); if (!ta) return;
   const metin = ta.value.trim();
   if (metin.length < 3) { durumYaz('#gorus-durum', 'Escriba unas palabras antes de enviar.', true); ta.focus(); return; }
+  if (gorusSite()) {
+    GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', '');
+    try { await gorusEposta(metin); } finally { GORUS_GIDIYOR = false; btn.disabled = false; }
+    return;
+  }
   GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', 'Enviando…');
   await bulutBaslat();
   if (!BULUT.db || !BULUT.uid) {
@@ -1855,7 +1885,7 @@ function gizlilikCiz() {
     <p><b>2.3. Datos de compra y suscripción.</b> La compra de iqra, las compras dentro de la aplicación y las suscripciones se realizan exclusivamente a través de los sistemas de pago de Apple App Store o Google Play Store. El responsable del tratamiento no recoge, ni ve, ni conserva los datos de su tarjeta, de su cuenta bancaria ni de facturación.</p>
     <p>El responsable del tratamiento solo trata datos limitados de verificación proporcionados por la tienda, como el identificador de la transacción, el estado de la suscripción, la fecha de compra y el periodo de validez, únicamente para comprobar su derecho de acceso al contenido digital adquirido y para cumplir las obligaciones contables legales.</p>
     ${HS('Ejecución de un contrato (RGPD art. 6, apdo. 1, letra b; KVKK art. 5, párr. 2, c) y obligaciones legales de conservación fiscales y mercantiles (RGPD art. 6, apdo. 1, letra c; KVKK art. 5, párr. 2, ç).')}
-    <p><b>2.4. Opiniones, sugerencias y solicitudes de ayuda.</b> El mensaje que envía desde la página Opiniones y sugerencias o por correo electrónico, el tema elegido, la hora de envío y sus datos de contacto se tratan únicamente para responder a su solicitud, resolver problemas técnicos y mejorar iqra. Un mensaje enviado desde la página Opiniones y sugerencias se guarda con una identidad vinculada a la cuenta con la que ha iniciado sesión y no es anónimo; el responsable del tratamiento ve el mensaje con el nombre visible de su cuenta. Le recomendamos que no incluya información privada en su mensaje.</p>
+    <p><b>2.4. Opiniones, sugerencias y solicitudes de ayuda.</b> El mensaje que envía desde la página Opiniones y sugerencias o por correo electrónico, el tema elegido, la hora de envío y sus datos de contacto se tratan únicamente para responder a su solicitud, resolver problemas técnicos y mejorar iqra. En la versión en línea, un mensaje enviado desde la página Opiniones y sugerencias se guarda con una identidad vinculada a la cuenta con la que ha iniciado sesión y no es anónimo; el responsable del tratamiento ve el mensaje con el nombre visible de su cuenta. Desde el sitio web y la versión instalada en el teléfono, usted envía el mensaje con su propia aplicación de correo; el responsable del tratamiento ve su dirección de correo y el nombre que aparece en su correo. Le recomendamos que no incluya información privada en su mensaje.</p>
     ${HS('Tramitación de su solicitud e interés legítimo (RGPD art. 6, apdo. 1, letras b y f; KVKK art. 5, párr. 2, f).')}
     <p><b>2.5. Registros técnicos de acceso y seguridad.</b> Para garantizar un funcionamiento seguro e ininterrumpido y prevenir abusos, los servicios que alojan iqra pueden, como cualquier servidor web, conservar brevemente registros técnicos mínimos, como la hora de conexión, el archivo solicitado, el tipo de navegador y la dirección IP. El responsable del tratamiento puede obtener de ellos, como mucho, cifras globales de visitas y no intenta identificar a nadie a partir de esos registros.</p>
     ${HS('Interés legítimo en la seguridad del sistema y la continuidad del servicio (RGPD art. 6, apdo. 1, letra f; KVKK art. 5, párr. 2, f).')}

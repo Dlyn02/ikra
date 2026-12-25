@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 15.1 (25 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
+iqra · İkra – Sürüm 15.2 (25 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -22,6 +22,7 @@ Sürüm 14.11: sure ve bölüm başlarındaki açıklamalar ile sondaki bütünc
 Sürüm 14.12: okuma sayfasında başlık, düğmeler, besmele, ayet, kökler, tefsir ve alttaki çubukların yazıları aynı hizada.
 Sürüm 14.13: okuma sayfasının sonundaki bilgi satırı kaldırıldı.
 Sürüm 15: altıncı dil İspanyolca (es.html, 114 sure, 6 236 ayet: meal, kökler, tefsir); Fransızcada noktalama işareti satır başına düşmez.
+Sürüm 15.2: Görüş ve Öneri formu web sitesinde mesajı okurun kendi e-posta uygulamasında hazır açar (altı dilde).
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvamında master, değişken hızlı MP3, ortalama 150 kbps)
   "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.
