@@ -808,7 +808,7 @@ body.ikidock #reader:not([hidden]) ~ .toast { bottom: calc(var(--gz) + var(--ph,
     <hr class="dsep">
     <button class="ditem" type="button" data-menu="sureler"><span class="dic" data-ic="kitap"></span><span>Список сур</span></button>
     <button class="ditem" type="button" data-menu="onsoz"><span class="dic amber" data-ic="kitap"></span><span>Предисловие</span></button>
-    <button class="ditem" type="button" data-menu="dil"><span class="dic" data-ic="dunya"></span><span>Dil · Sprache · Language · Язык · Langue</span></button>
+    <button class="ditem" type="button" data-menu="dil"><span class="dic" data-ic="dunya"></span><span>Dil · Sprache · Language · Язык · Langue · Idioma</span></button>
     <button class="ditem" type="button" data-menu="notlar"><span class="dic coral" data-ic="not"></span><span>Мои заметки <span class="say" id="d-not">(0)</span></span></button>
     <button class="ditem" type="button" data-menu="favoriler"><span class="dic amber" data-ic="starOn"></span><span>Избранное <span class="say" id="d-fav">(0)</span></span></button>
     <button class="ditem" type="button" data-menu="isaretler"><span class="dic renkli" data-ic="isaret"></span><span>Мои выделения <span class="say" id="d-isr">(0)</span></span></button>
@@ -905,7 +905,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14.13", "yapim": "24 декабря 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 6, 9, 13, 16, 18, 20, 23, 25, 28, 30, 33, 36, 39, 43, 46, 49, 52, 55, 57, 59, 61, 64, 67, 69, 71, 74, 76, 78, 80, 83, 86, 88, 90, 92, 94, 96, 98, 101, 103, 105, 107, 110, 112, 115, 117, 119, 123, 127, 128, 129, 130, 132, 135, 138, 142, 146, 152, 156, 160, 164, 168, 169, 171, 174, 178, 181, 184, 189, 193, 197, 203, 208, 215, 220, 226, 232, 237, 241, 247, 257, 269, 276, 283, 290, 297, 304, 310, 315, 323, 332, 343, 355, 371, 389], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
+const B = {"surum": "15", "yapim": "24 декабря 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 6, 9, 13, 16, 18, 20, 23, 25, 28, 30, 33, 36, 39, 43, 46, 49, 52, 55, 57, 59, 61, 64, 67, 69, 71, 74, 76, 78, 80, 83, 86, 88, 90, 92, 94, 96, 98, 101, 103, 105, 107, 110, 112, 115, 117, 119, 123, 127, 128, 129, 130, 132, 135, 138, 142, 146, 152, 156, 160, 164, 168, 169, 171, 174, 178, 181, 184, 189, 193, 197, 203, 208, 215, 220, 226, 232, 237, 241, 247, 257, 269, 276, 283, 290, 297, 304, 310, 315, 323, 332, 343, 355, 371, 389], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -3758,10 +3758,10 @@ if (B.studio) { if (store.get('hol-ses-sifir') !== '14.6') { store.set('hol-eq',
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tilDevamKur(1500); }); }
 
 /* ================= Dil seçimi (Sürüm 9): Türkçe · Deutsch · English · Русский ================= */
-const DILLER = [["tr", "Türkçe", "index.html"], ["de", "Deutsch", "de.html"], ["en", "English", "en.html"], ["ru", "Русский", "ru.html"], ["fr", "Français", "fr.html"]];
+const DILLER = [["tr", "Türkçe", "index.html"], ["de", "Deutsch", "de.html"], ["en", "English", "en.html"], ["ru", "Русский", "ru.html"], ["fr", "Français", "fr.html"], ["es", "Español", "es.html"]];
 function dilSec(trigger) {
   const h = '<div class="dilsec">' + DILLER.map(([k, ad]) => `<button type="button" class="dilb${k === DIL ? ' on' : ''}" data-dil="${k}" lang="${k}"><span class="dilk">${k.toUpperCase()}</span><span>${ad}</span>${k === DIL ? '<span class="dilv">✓</span>' : ''}</button>`).join('') + '</div>';
-  openSheet("Dil · Sprache · Language · Язык · Langue", "Выберите язык", h, trigger);
+  openSheet("Dil · Sprache · Language · Язык · Langue · Idioma", "Выберите язык", h, trigger);
 }
 document.addEventListener('click', ev => {
   const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;

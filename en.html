@@ -808,7 +808,7 @@ body.ikidock #reader:not([hidden]) ~ .toast { bottom: calc(var(--gz) + var(--ph,
     <hr class="dsep">
     <button class="ditem" type="button" data-menu="sureler"><span class="dic" data-ic="kitap"></span><span>Surah List</span></button>
     <button class="ditem" type="button" data-menu="onsoz"><span class="dic amber" data-ic="kitap"></span><span>Preface</span></button>
-    <button class="ditem" type="button" data-menu="dil"><span class="dic" data-ic="dunya"></span><span>Dil · Sprache · Language · Язык · Langue</span></button>
+    <button class="ditem" type="button" data-menu="dil"><span class="dic" data-ic="dunya"></span><span>Dil · Sprache · Language · Язык · Langue · Idioma</span></button>
     <button class="ditem" type="button" data-menu="notlar"><span class="dic coral" data-ic="not"></span><span>My Notes <span class="say" id="d-not">(0)</span></span></button>
     <button class="ditem" type="button" data-menu="favoriler"><span class="dic amber" data-ic="starOn"></span><span>My Favourites <span class="say" id="d-fav">(0)</span></span></button>
     <button class="ditem" type="button" data-menu="isaretler"><span class="dic renkli" data-ic="isaret"></span><span>My Highlights <span class="say" id="d-isr">(0)</span></span></button>
@@ -905,7 +905,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14.13", "yapim": "24 December 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 7, 14, 21, 27, 31, 36, 41, 47, 52, 57, 61, 66, 72, 79, 85, 91, 97, 102, 107, 113, 118, 123, 127, 132, 138, 143, 149, 152, 157, 163, 171, 180, 193, 199, 206, 214, 223, 233, 245, 261, 272, 281, 289, 315, 336, 352, 368, 382, 405, 432, 489], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
+const B = {"surum": "15", "yapim": "24 December 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 7, 14, 21, 27, 31, 36, 41, 47, 52, 57, 61, 66, 72, 79, 85, 91, 97, 102, 107, 113, 118, 123, 127, 132, 138, 143, 149, 152, 157, 163, 171, 180, 193, 199, 206, 214, 223, 233, 245, 261, 272, 281, 289, 315, 336, 352, 368, 382, 405, 432, 489], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -3758,10 +3758,10 @@ if (B.studio) { if (store.get('hol-ses-sifir') !== '14.6') { store.set('hol-eq',
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tilDevamKur(1500); }); }
 
 /* ================= Dil seçimi (Sürüm 9): Türkçe · Deutsch · English · Русский ================= */
-const DILLER = [["tr", "Türkçe", "index.html"], ["de", "Deutsch", "de.html"], ["en", "English", "en.html"], ["ru", "Русский", "ru.html"], ["fr", "Français", "fr.html"]];
+const DILLER = [["tr", "Türkçe", "index.html"], ["de", "Deutsch", "de.html"], ["en", "English", "en.html"], ["ru", "Русский", "ru.html"], ["fr", "Français", "fr.html"], ["es", "Español", "es.html"]];
 function dilSec(trigger) {
   const h = '<div class="dilsec">' + DILLER.map(([k, ad]) => `<button type="button" class="dilb${k === DIL ? ' on' : ''}" data-dil="${k}" lang="${k}"><span class="dilk">${k.toUpperCase()}</span><span>${ad}</span>${k === DIL ? '<span class="dilv">✓</span>' : ''}</button>`).join('') + '</div>';
-  openSheet("Dil · Sprache · Language · Язык · Langue", "Choose a language", h, trigger);
+  openSheet("Dil · Sprache · Language · Язык · Langue · Idioma", "Choose a language", h, trigger);
 }
 document.addEventListener('click', ev => {
   const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;

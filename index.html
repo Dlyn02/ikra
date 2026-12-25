@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<script>(function(){try{var L={de:'de.html',en:'en.html',ru:'ru.html',fr:'fr.html',tr:1},q=(location.search.match(/[?&]dil=([a-z]{2})/)||[])[1];if(q&&L[q])localStorage.setItem('iqra-dil',q);var d=localStorage.getItem('iqra-dil'),ilk=!d;if(ilk)for(var i=0;i<localStorage.length;i++)if(/^hol-/.test(localStorage.key(i)||'')){ilk=false;break;}window.IQRA_ILK=ilk;if(d&&d!=='tr'&&L[d])location.replace(L[d]+location.hash);}catch(e){}})();</script>
+<script>(function(){try{var L={de:'de.html',en:'en.html',ru:'ru.html',fr:'fr.html',es:'es.html',tr:1},q=(location.search.match(/[?&]dil=([a-z]{2})/)||[])[1];if(q&&L[q])localStorage.setItem('iqra-dil',q);var d=localStorage.getItem('iqra-dil'),ilk=!d;if(ilk)for(var i=0;i<localStorage.length;i++)if(/^hol-/.test(localStorage.key(i)||'')){ilk=false;break;}window.IQRA_ILK=ilk;if(d&&d!=='tr'&&L[d])location.replace(L[d]+location.hash);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Kur'an'ı anlamanın yeni yolu: yapay zekânın kaleminden çıkan, ayetler arasındaki bağı görünür kılan holistik meal ve tefsir.">
 <meta property="og:type" content="website">
@@ -810,7 +810,7 @@ body.ikidock #reader:not([hidden]) ~ .toast { bottom: calc(var(--gz) + var(--ph,
     <hr class="dsep">
     <button class="ditem" type="button" data-menu="sureler"><span class="dic" data-ic="kitap"></span><span>Sure Listesi</span></button>
     <button class="ditem" type="button" data-menu="onsoz"><span class="dic amber" data-ic="kitap"></span><span>Önsöz</span></button>
-    <button class="ditem" type="button" data-menu="dil"><span class="dic" data-ic="dunya"></span><span>Dil · Sprache · Language · Язык · Langue</span></button>
+    <button class="ditem" type="button" data-menu="dil"><span class="dic" data-ic="dunya"></span><span>Dil · Sprache · Language · Язык · Langue · Idioma</span></button>
     <button class="ditem" type="button" data-menu="notlar"><span class="dic coral" data-ic="not"></span><span>Notlarım <span class="say" id="d-not">(0)</span></span></button>
     <button class="ditem" type="button" data-menu="favoriler"><span class="dic amber" data-ic="starOn"></span><span>Favorilerim <span class="say" id="d-fav">(0)</span></span></button>
     <button class="ditem" type="button" data-menu="isaretler"><span class="dic renkli" data-ic="isaret"></span><span>İşaretlediklerim <span class="say" id="d-isr">(0)</span></span></button>
@@ -907,7 +907,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "14.13", "yapim": "24 Aralık 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 8, 14, 21, 26, 30, 33, 37, 41, 45, 50, 54, 58, 61, 64, 68, 72, 77, 82, 86, 91, 96, 100, 105, 110, 115, 120, 125, 130, 136, 142, 148, 154, 159, 165, 170, 175, 182, 188, 194, 199, 205, 211, 216, 222, 229, 236, 242, 249, 256, 264, 271, 279, 290, 299, 308, 317, 323, 332, 343, 356, 374], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
+const B = {"surum": "15", "yapim": "24 Aralık 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 8, 14, 21, 26, 30, 33, 37, 41, 45, 50, 54, 58, 61, 64, 68, 72, 77, 82, 86, 91, 96, 100, 105, 110, 115, 120, 125, 130, 136, 142, 148, 154, 159, 165, 170, 175, 182, 188, 194, 199, 205, 211, 216, 222, 229, 236, 242, 249, 256, 264, 271, 279, 290, 299, 308, 317, 323, 332, 343, 356, 374], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -3745,10 +3745,10 @@ if (B.studio) { if (store.get('hol-ses-sifir') !== '14.6') { store.set('hol-eq',
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tilDevamKur(1500); }); }
 
 /* ================= Dil seçimi (Sürüm 9): Türkçe · Deutsch · English · Русский ================= */
-const DILLER = [["tr", "Türkçe", "index.html"], ["de", "Deutsch", "de.html"], ["en", "English", "en.html"], ["ru", "Русский", "ru.html"], ["fr", "Français", "fr.html"]];
+const DILLER = [["tr", "Türkçe", "index.html"], ["de", "Deutsch", "de.html"], ["en", "English", "en.html"], ["ru", "Русский", "ru.html"], ["fr", "Français", "fr.html"], ["es", "Español", "es.html"]];
 function dilSec(trigger) {
   const h = '<div class="dilsec">' + DILLER.map(([k, ad]) => `<button type="button" class="dilb${k === DIL ? ' on' : ''}" data-dil="${k}" lang="${k}"><span class="dilk">${k.toUpperCase()}</span><span>${ad}</span>${k === DIL ? '<span class="dilv">✓</span>' : ''}</button>`).join('') + '</div>';
-  openSheet("Dil · Sprache · Language · Язык · Langue", "Dil seçin", h, trigger);
+  openSheet("Dil · Sprache · Language · Язык · Langue · Idioma", "Dil seçin", h, trigger);
 }
 document.addEventListener('click', ev => {
   const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;

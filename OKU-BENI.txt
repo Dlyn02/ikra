@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 14.13 (24 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français
+iqra · İkra – Sürüm 15 (24 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -6,13 +6,13 @@ Netlify'a yükleme
   1. app.netlify.com'da sitenizi açın: Deploys sekmesi.
   2. Zip'i açın; içindeki klasörün TAMAMINI (index.html'in bulunduğu klasörü) "Drag and drop your site output folder here" alanına sürükleyin.
      (Zip dosyasının kendisini değil, açılmış klasörü sürükleyin.)
-  3. Yayın bitince adresi açın. İlk açılışta dil seçici çıkar; dil sonradan menüdeki "Dil · Sprache · Language · Язык · Langue" ile değişir.
+  3. Yayın bitince adresi açın. İlk açılışta dil seçici çıkar; dil sonradan menüdeki "Dil · Sprache · Language · Язык · Langue · Idioma" ile değişir.
 
 Sayfalar
   index.html  Türkçe
-  de.html     Deutsch      en.html  English      ru.html  Русский      fr.html  Français
-  diller.html beş dilin karşılama sayfası (paylaşmak için: …/ikra/diller.html)
-  veri/       Türkçe veri;  veri/de, veri/en, veri/ru, veri/fr öteki diller
+  de.html     Deutsch      en.html  English      ru.html  Русский      fr.html  Français     es.html  Español
+  diller.html altı dilin karşılama sayfası (paylaşmak için: …/ikra/diller.html)
+  veri/       Türkçe veri;  veri/de, veri/en, veri/ru, veri/fr, veri/es öteki diller
 
 Sürüm 14.7: ses çubuğu okuma sayfasında hep altta durur; ▶ ekranda okunan ayetten başlatır, en üste çıkmak gerekmez.
 Sürüm 14.8: sure adı uzun da olsa çubukta ayet numarası kesilmeden görünür.
@@ -21,6 +21,7 @@ Sürüm 14.10: beş dilde kısa kalmış 11 212 tefsirin başına, ayetin kendis
 Sürüm 14.11: sure ve bölüm başlarındaki açıklamalar ile sondaki bütüncül okumalar kaldırıldı; yalnız ayet, meal, kökler ve tefsir var.
 Sürüm 14.12: okuma sayfasında başlık, düğmeler, besmele, ayet, kökler, tefsir ve alttaki çubukların yazıları aynı hizada.
 Sürüm 14.13: okuma sayfasının sonundaki bilgi satırı kaldırıldı.
+Sürüm 15: altıncı dil İspanyolca (es.html, 114 sure, 6 236 ayet: meal, kökler, tefsir); Fransızcada noktalama işareti satır başına düşmez.
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvamında master, değişken hızlı MP3, ortalama 150 kbps)
   "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.
