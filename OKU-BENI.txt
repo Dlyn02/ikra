@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 15.1 (25 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
+iqra · İkra – Sürüm 15.4 (26 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -22,12 +22,14 @@ Sürüm 14.11: sure ve bölüm başlarındaki açıklamalar ile sondaki bütünc
 Sürüm 14.12: okuma sayfasında başlık, düğmeler, besmele, ayet, kökler, tefsir ve alttaki çubukların yazıları aynı hizada.
 Sürüm 14.13: okuma sayfasının sonundaki bilgi satırı kaldırıldı.
 Sürüm 15: altıncı dil İspanyolca (es.html, 114 sure, 6 236 ayet: meal, kökler, tefsir); Fransızcada noktalama işareti satır başına düşmez.
+Sürüm 15.4: Türkçe mealin 6 236 ayeti baştan sona okundu, anlatım bozuklukları ve yanlışlar düzeltildi; tilavetin ses yüksekliği (dB) her ayette özgün kayıtla aynı.
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvamında master, değişken hızlı MP3, ortalama 150 kbps)
   "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.
-  Kayıtların başında kalan önceki ayet yankısı temizlendi, sonraki ayet kırıntısı kesildi; bütün sureler aynı ses yüksekliğinde.
+  Kayıtların başında kalan önceki ayet yankısı temizlendi, sonraki ayet kırıntısı kesildi.
+  Sürüm 15.4: her ayetin ses yüksekliği (dB) özgün kayıttakiyle aynıdır; üst sınır, sınırlayıcı ve sıkıştırma yoktur.
   Sürüm 14.6: okuyucunun sesi, iniş çıkışı ve salonun kendi yankısı özgün kayıttaki gibidir; sonradan yankı eklenmez, sıkıştırma yoktur.
-  Uğultu temizlendi. Özgün kaydı boğuk olan sureler (başta Fâtiha) netleştirildi; çok kısık okunan ayetler biraz daha işitilir.
+  Uğultu temizlendi. Özgün kaydı boğuk olan sureler (başta Fâtiha) netleştirildi.
   Ses ayarı: Ayarlar › Ses ayarı (Sıcaklık −5…+5, 0 kaydın kendi tonu; Bas, Ses, Tiz; hazır tonlar Düz, Sıcak, Net, Derin);
   telefonda her kayda uygulanır.
   Ses çubuğu okuma sayfasında çalmazken de altta durur ve ekrandaki ayeti gösterir: ▶ oradan başlatır, ⏮ ⏭ ayet seçer.

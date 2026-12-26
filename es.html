@@ -905,7 +905,7 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "15.1", "yapim": "25 de diciembre de 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 5, 10, 15, 19, 22, 26, 29, 32, 34, 37, 41, 45, 49, 53, 58, 62, 65, 69, 73, 77, 80, 83, 85, 87, 89, 92, 94, 96, 98, 100, 103, 108, 114, 120, 124, 128, 134, 139, 142, 145, 150, 157, 162, 166, 169, 176, 190, 196, 204, 210, 216, 225, 238, 262], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": null};
+const B = {"surum": "15.4", "yapim": "26 de diciembre de 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 5, 10, 15, 19, 22, 26, 29, 32, 34, 37, 41, 45, 49, 53, 58, 62, 65, 69, 73, 77, 80, 83, 85, 87, 89, 92, 94, 96, 98, 100, 103, 108, 114, 120, 124, 128, 134, 139, 142, 145, 150, 157, 162, 166, 169, 176, 190, 196, 204, 210, 216, 225, 238, 262], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": ["15.4", "*"]};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
@@ -3392,7 +3392,8 @@ function tilEskiKur() {
   if (!B.ses_yeni) return;
   let j = null; try { j = JSON.parse(store.get(TIL_ESKI_K) || 'null'); } catch (e) {}
   const l = j ? String(j.k || '').split(' ') : [], ayni = !!j && j.n === B.ses_yeni[0];
-  if (!ayni) B.ses_yeni[1].split(';').forEach(x => { const p = x.split(':'); (p[1] || '').split(' ').forEach(v => l.push(tilAnahtar(p[0], v))); });
+  if (!ayni && B.ses_yeni[1] === '*') TIL_VAR.forEach(k => l.push(k));   /* Sürüm 15.4: kayıtların hepsi yenilendi (ses yüksekliği özgün kayıtla aynı) */
+  else if (!ayni) B.ses_yeni[1].split(';').forEach(x => { const p = x.split(':'); (p[1] || '').split(' ').forEach(v => l.push(tilAnahtar(p[0], v))); });
   l.forEach(k => { if (TIL_VAR.has(k)) TIL_ESKI.add(k); });
   if (!ayni) tilEskiYaz();
 }
