@@ -1682,7 +1682,7 @@ const GORUS_TUR = [['oneri', 'Vorschlag'], ['hata', 'Fehlermeldung'], ['meal', '
 let GORUS_GIDIYOR = false, GORUS_IZIN_YOK = false;
 function gorusCiz() {
   const tas = store.get('hol-gorus-taslak') || '', tur = store.get('hol-gorus-tur') || '';
-  $('#p-govde').innerHTML = `<p class="pintro">Schreiben Sie, was Sie über die Übertragung, den Tafsir oder die App selbst denken. Jede Nachricht wird gelesen; Ihre Korrekturen und Vorschläge fließen in die nächsten Versionen ein. Der Inhaber der App sieht Ihre Nachricht zusammen mit dem Namen des Kontos, mit dem Sie angemeldet sind.</p>
+  $('#p-govde').innerHTML = `<p class="pintro">Schreiben Sie, was Sie über die Übertragung, den Tafsir oder die App selbst denken. Jede Nachricht wird gelesen; Ihre Korrekturen und Vorschläge fließen in die nächsten Versionen ein. ${gorusSite() ? "Ihre Nachricht wird von Ihrer eigenen E-Mail-Adresse gesendet; der Inhaber der App sieht diese Adresse und kann Ihnen antworten." : "Der Inhaber der App sieht Ihre Nachricht zusammen mit dem Namen des Kontos, mit dem Sie angemeldet sind."}</p>
     <section class="pcard" id="gorus-bilgi"></section>
     <form class="gform" id="gorus-form" novalidate>
       <fieldset class="tur-sec"><legend class="setlbl">Thema (optional)</legend><div class="chips">` +
@@ -1690,7 +1690,7 @@ function gorusCiz() {
       <label class="setlbl" for="gorus-metin">Ihre Nachricht</label>
       <textarea class="fld" id="gorus-metin" maxlength="3000" rows="7" placeholder="Beispiel: Im Tafsir zu Vers 18:10 (Al-Kahf) ist ein Tippfehler.">${esc(tas)}</textarea>
       <div class="say-sat"><span class="ctx" id="gorus-say">${tas.length} / 3000</span></div>
-      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>Senden</span></button>
+      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>${gorusSite() ? "Per E-Mail senden" : "Senden"}</span></button>
       <button class="bsec" type="button" id="gorus-kopya" hidden>${ICON.copy}<span>Text kopieren</span></button></div>
       <p class="durum" id="gorus-durum" role="status"></p>
     </form>
@@ -1706,6 +1706,7 @@ function gorusNeden() {
 function gorusBilgi() {
   const el = $('#gorus-bilgi'); if (!el) return;
   const gonder = $('#gorus-gonder'), kopya = $('#gorus-kopya');
+  if (gorusSite()) { gonder.hidden = kopya.hidden = false; el.innerHTML = '<p class="ctx">' + "„Per E-Mail senden“ öffnet Ihre Nachricht fertig vorbereitet in Ihrer E-Mail-App; wenn Sie dort auf Senden tippen, geht sie an <a href=\"mailto:rdb02@icloud.com\">rdb02@icloud.com</a>. Öffnet sich keine App, können Sie den Text kopieren und an diese Adresse schreiben." + '</p>'; return; }
   if (BULUT.durum === 'baslangic' || BULUT.durum === 'baglaniyor') { el.innerHTML = '<p class="ctx">Verbindung zum Senden wird hergestellt…</p>'; return; }
   if (BULUT.db && BULUT.uid && !GORUS_IZIN_YOK) {
     gonder.hidden = false; kopya.hidden = true;
@@ -1727,11 +1728,40 @@ async function gorusGecmis(liste) {
     const tur = (GORUS_TUR.find(([k]) => k === x.tur) || [])[1];
     return `<article><small>${esc(zamanYaz(+x.t || 0))}${tur ? ' · ' + esc(tur) : ''}</small><p>${esc(kisalt(x.metin, 400))}</p></article>`; }).join('') : '';
 }
+/* Web sitesinden gönderim: mesaj okurun kendi e-posta uygulamasında hazır açılır; göndermek okurun elindedir.
+   Site e-postanın gönderildiğini bilemez; bu yüzden "iletildi" denmez ve taslak silinmez. */
+const gorusSite = () => !claudeVar() && location.protocol !== 'file:';
+async function gorusEposta(metin) {
+  const konu = (GORUS_TUR.find(([k]) => k === store.get('hol-gorus-tur')) || [])[1];
+  const bas = 'mailto:rdb02@icloud.com?subject=' + encodeURIComponent('iqra' + (konu ? ' · ' + konu : ''));
+  const ek = '\n\n— iqra ' + B.surum + ' · ' + document.documentElement.lang;
+  const govde = x => '&body=' + encodeURIComponent((x + ek).replace(/\r?\n/g, '\r\n'));
+  let adres = bas + govde(metin);
+  const uzun = adres.length > (/Windows/.test(navigator.userAgent) ? 1900 : 8000);   // uzun adresi bazı e-posta uygulamaları keser ya da açmaz
+  if (uzun) {
+    try { await navigator.clipboard.writeText(metin); } catch (e) { panoya(metin, $('#gorus-durum'), ''); return; }
+    adres = bas + govde('');
+  }
+  let acildi = false;
+  const gor = () => { acildi = true; };
+  addEventListener('blur', gor); addEventListener('pagehide', gor); document.addEventListener('visibilitychange', gor);
+  const a = document.createElement('a'); a.href = adres; a.hidden = true; document.body.append(a); a.click(); a.remove();
+  await new Promise(r => setTimeout(r, 2000));
+  removeEventListener('blur', gor); removeEventListener('pagehide', gor); document.removeEventListener('visibilitychange', gor);
+  if (uzun) durumYaz('#gorus-durum', "Ihre Nachricht ist zu lang, um automatisch in die E-Mail übernommen zu werden; sie wurde in die Zwischenablage kopiert. Fügen Sie sie in die geöffnete E-Mail ein und senden Sie diese ab. Hat sich keine E-Mail geöffnet, schreiben Sie an rdb02@icloud.com.");
+  else if (acildi) durumYaz('#gorus-durum', "Ihre E-Mail-App wurde geöffnet. Die Nachricht wird erst übermittelt, wenn Sie dort auf Senden tippen.");
+  else durumYaz('#gorus-durum', "Es hat sich keine E-Mail-App geöffnet. Sie können den Text kopieren und selbst an rdb02@icloud.com senden; Ihr Text bleibt hier erhalten.", true);
+}
 async function gorusGonder() {
   if (GORUS_GIDIYOR) return;
   const ta = $('#gorus-metin'), btn = $('#gorus-gonder'); if (!ta) return;
   const metin = ta.value.trim();
   if (metin.length < 3) { durumYaz('#gorus-durum', 'Schreiben Sie vor dem Senden ein paar Worte.', true); ta.focus(); return; }
+  if (gorusSite()) {
+    GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', '');
+    try { await gorusEposta(metin); } finally { GORUS_GIDIYOR = false; btn.disabled = false; }
+    return;
+  }
   GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', 'Wird gesendet…');
   await bulutBaslat();
   if (!BULUT.db || !BULUT.uid) {
@@ -1857,7 +1887,7 @@ function gizlilikCiz() {
     <p><b>2.3. Kauf- und Abonnementdaten.</b> Der Kauf von iqra, In-App-Käufe und Abonnements erfolgen ausschließlich über die Zahlungssysteme des Apple App Store oder des Google Play Store. Daten Ihrer Bankkarte, Ihres Bankkontos oder sonstige Zahlungsdaten erhebt, sieht und speichert der Verantwortliche nicht.</p>
     <p>Der Verantwortliche verarbeitet nur begrenzte Bestätigungsdaten, die der Store bereitstellt – etwa Transaktionskennung, Abonnementstatus, Kaufdatum und Laufzeit –, ausschließlich zur Prüfung Ihres Anspruchs auf die erworbenen digitalen Inhalte und zur Erfüllung gesetzlicher Buchführungspflichten.</p>
     ${HS('Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO; Art. 5 Abs. 2 lit. c KVKK) sowie gesetzliche steuer- und handelsrechtliche Aufbewahrungspflichten (Art. 6 Abs. 1 lit. c DSGVO; Art. 5 Abs. 2 lit. ç KVKK).')}
-    <p><b>2.4. Feedback, Vorschläge und Support-Anfragen.</b> Die Nachricht, die Sie über die Seite „Feedback und Vorschläge“ oder per E-Mail senden, das gewählte Thema, der Sendezeitpunkt und Ihre Kontaktdaten werden ausschließlich verarbeitet, um Ihre Anfrage zu beantworten, technische Probleme zu beheben und iqra zu verbessern. Eine über die Seite „Feedback und Vorschläge“ gesendete Nachricht wird mit einer Kennung gespeichert, die mit dem Konto verknüpft ist, mit dem Sie angemeldet sind, und ist nicht anonym; der Verantwortliche sieht die Nachricht zusammen mit dem Anzeigenamen Ihres Kontos. Wir empfehlen, keine persönlichen Angaben in die Nachricht aufzunehmen.</p>
+    <p><b>2.4. Feedback, Vorschläge und Support-Anfragen.</b> Die Nachricht, die Sie über die Seite „Feedback und Vorschläge“ oder per E-Mail senden, das gewählte Thema, der Sendezeitpunkt und Ihre Kontaktdaten werden ausschließlich verarbeitet, um Ihre Anfrage zu beantworten, technische Probleme zu beheben und iqra zu verbessern. Eine in der Online-Version über die Seite „Feedback und Vorschläge“ gesendete Nachricht wird mit einer Kennung gespeichert, die mit dem Konto verknüpft ist, mit dem Sie angemeldet sind, und ist nicht anonym; der Verantwortliche sieht die Nachricht zusammen mit dem Anzeigenamen Ihres Kontos. Über die Website und die auf dem Handy installierte Version senden Sie Ihre Nachricht mit Ihrer eigenen E-Mail-App; der Verantwortliche sieht dabei Ihre E-Mail-Adresse und den in Ihrer E-Mail angezeigten Namen. Wir empfehlen, keine persönlichen Angaben in die Nachricht aufzunehmen.</p>
     ${HS('Bearbeitung Ihrer Anfrage und berechtigtes Interesse (Art. 6 Abs. 1 lit. b, Art. 6 Abs. 1 lit. f DSGVO; Art. 5 Abs. 2 lit. f KVKK).')}
     <p><b>2.5. Technische Zugriffs- und Sicherheitsprotokolle.</b> Zur Gewährleistung eines sicheren und störungsfreien Betriebs und zur Verhinderung von Missbrauch können die Dienste, auf denen iqra bereitgestellt wird, wie jeder Webserver für kurze Zeit minimale technische Protokolle führen: Verbindungszeit, abgerufene Datei, Browsertyp und IP-Adresse. Aus diesen Protokollen kann der Verantwortliche höchstens die Gesamtzahl der Besuche ersehen; er versucht nicht, daraus jemanden zu identifizieren.</p>
     ${HS('berechtigtes Interesse an der Systemsicherheit und am störungsfreien Betrieb des Dienstes (Art. 6 Abs. 1 lit. f DSGVO; Art. 5 Abs. 2 lit. f KVKK).')}

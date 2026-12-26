@@ -1682,7 +1682,7 @@ const GORUS_TUR = [['oneri', 'Предложение'], ['hata', 'Сообщен
 let GORUS_GIDIYOR = false, GORUS_IZIN_YOK = false;
 function gorusCiz() {
   const tas = store.get('hol-gorus-taslak') || '', tur = store.get('hol-gorus-tur') || '';
-  $('#p-govde').innerHTML = `<p class="pintro">Напишите, что вы думаете о переводе, тафсире или о самом приложении. Каждое сообщение прочитывается; ваши исправления и предложения учитываются в следующих выпусках. Владелец приложения видит ваше сообщение вместе с именем из учётной записи, под которой вы вошли.</p>
+  $('#p-govde').innerHTML = `<p class="pintro">Напишите, что вы думаете о переводе, тафсире или о самом приложении. Каждое сообщение прочитывается; ваши исправления и предложения учитываются в следующих выпусках. ${gorusSite() ? "Сообщение отправляется с вашего собственного адреса электронной почты; владелец приложения видит этот адрес и может вам ответить." : "Владелец приложения видит ваше сообщение вместе с именем из учётной записи, под которой вы вошли."}</p>
     <section class="pcard" id="gorus-bilgi"></section>
     <form class="gform" id="gorus-form" novalidate>
       <fieldset class="tur-sec"><legend class="setlbl">Тема (необязательно)</legend><div class="chips">` +
@@ -1690,7 +1690,7 @@ function gorusCiz() {
       <label class="setlbl" for="gorus-metin">Ваше сообщение</label>
       <textarea class="fld" id="gorus-metin" maxlength="3000" rows="7" placeholder="Например: в тафсире к аяту 18:10 (Аль-Кахф) есть опечатка.">${esc(tas)}</textarea>
       <div class="say-sat"><span class="ctx" id="gorus-say">${tas.length} / 3000</span></div>
-      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>Отправить</span></button>
+      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>${gorusSite() ? "Отправить по почте" : "Отправить"}</span></button>
       <button class="bsec" type="button" id="gorus-kopya" hidden>${ICON.copy}<span>Копировать текст</span></button></div>
       <p class="durum" id="gorus-durum" role="status"></p>
     </form>
@@ -1706,6 +1706,7 @@ function gorusNeden() {
 function gorusBilgi() {
   const el = $('#gorus-bilgi'); if (!el) return;
   const gonder = $('#gorus-gonder'), kopya = $('#gorus-kopya');
+  if (gorusSite()) { gonder.hidden = kopya.hidden = false; el.innerHTML = '<p class="ctx">' + "Кнопка «Отправить по почте» открывает готовое сообщение в вашем почтовом приложении; когда вы нажмёте там «Отправить», оно уйдёт на <a href=\"mailto:rdb02@icloud.com\">rdb02@icloud.com</a>. Если приложение не откроется, скопируйте текст и напишите на этот адрес." + '</p>'; return; }
   if (BULUT.durum === 'baslangic' || BULUT.durum === 'baglaniyor') { el.innerHTML = '<p class="ctx">Устанавливается соединение для отправки…</p>'; return; }
   if (BULUT.db && BULUT.uid && !GORUS_IZIN_YOK) {
     gonder.hidden = false; kopya.hidden = true;
@@ -1727,11 +1728,40 @@ async function gorusGecmis(liste) {
     const tur = (GORUS_TUR.find(([k]) => k === x.tur) || [])[1];
     return `<article><small>${esc(zamanYaz(+x.t || 0))}${tur ? ' · ' + esc(tur) : ''}</small><p>${esc(kisalt(x.metin, 400))}</p></article>`; }).join('') : '';
 }
+/* Web sitesinden gönderim: mesaj okurun kendi e-posta uygulamasında hazır açılır; göndermek okurun elindedir.
+   Site e-postanın gönderildiğini bilemez; bu yüzden "iletildi" denmez ve taslak silinmez. */
+const gorusSite = () => !claudeVar() && location.protocol !== 'file:';
+async function gorusEposta(metin) {
+  const konu = (GORUS_TUR.find(([k]) => k === store.get('hol-gorus-tur')) || [])[1];
+  const bas = 'mailto:rdb02@icloud.com?subject=' + encodeURIComponent('iqra' + (konu ? ' · ' + konu : ''));
+  const ek = '\n\n— iqra ' + B.surum + ' · ' + document.documentElement.lang;
+  const govde = x => '&body=' + encodeURIComponent((x + ek).replace(/\r?\n/g, '\r\n'));
+  let adres = bas + govde(metin);
+  const uzun = adres.length > (/Windows/.test(navigator.userAgent) ? 1900 : 8000);   // uzun adresi bazı e-posta uygulamaları keser ya da açmaz
+  if (uzun) {
+    try { await navigator.clipboard.writeText(metin); } catch (e) { panoya(metin, $('#gorus-durum'), ''); return; }
+    adres = bas + govde('');
+  }
+  let acildi = false;
+  const gor = () => { acildi = true; };
+  addEventListener('blur', gor); addEventListener('pagehide', gor); document.addEventListener('visibilitychange', gor);
+  const a = document.createElement('a'); a.href = adres; a.hidden = true; document.body.append(a); a.click(); a.remove();
+  await new Promise(r => setTimeout(r, 2000));
+  removeEventListener('blur', gor); removeEventListener('pagehide', gor); document.removeEventListener('visibilitychange', gor);
+  if (uzun) durumYaz('#gorus-durum', "Сообщение слишком длинное, чтобы вставить его в письмо автоматически, поэтому оно скопировано. Вставьте его в открывшееся письмо и отправьте. Если письмо не открылось, напишите на rdb02@icloud.com.");
+  else if (acildi) durumYaz('#gorus-durum', "Почтовое приложение открыто. Сообщение будет доставлено, когда вы нажмёте там «Отправить».");
+  else durumYaz('#gorus-durum', "Почтовое приложение не открылось. Вы можете скопировать текст и сами отправить его на rdb02@icloud.com; ваш текст остаётся здесь.", true);
+}
 async function gorusGonder() {
   if (GORUS_GIDIYOR) return;
   const ta = $('#gorus-metin'), btn = $('#gorus-gonder'); if (!ta) return;
   const metin = ta.value.trim();
   if (metin.length < 3) { durumYaz('#gorus-durum', 'Напишите несколько слов перед отправкой.', true); ta.focus(); return; }
+  if (gorusSite()) {
+    GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', '');
+    try { await gorusEposta(metin); } finally { GORUS_GIDIYOR = false; btn.disabled = false; }
+    return;
+  }
   GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', 'Отправка…');
   await bulutBaslat();
   if (!BULUT.db || !BULUT.uid) {
@@ -1857,7 +1887,7 @@ function gizlilikCiz() {
     <p><b>2.3. Данные о покупках и подписках.</b> Покупка iqra, встроенные покупки и подписки осуществляются исключительно через платёжные системы Apple App Store или Google Play Store. Данные вашей банковской карты, банковского счёта или платёжные реквизиты Ответственный за обработку данных не собирает, не видит и не хранит.</p>
     <p>Ответственный за обработку данных обрабатывает лишь ограниченные подтверждающие записи, предоставляемые магазином, — такие как идентификатор транзакции, статус подписки, дата покупки и срок действия, — исключительно для проверки вашего права на приобретённый цифровой контент и для выполнения установленных законом обязанностей по бухгалтерскому учёту.</p>
     ${HS('исполнение договора (ст. 6(1)(b) GDPR; ст. 5(2)(c) KVKK) и установленные законом налоговые и торговые обязанности по хранению (ст. 6(1)(c) GDPR; ст. 5(2)(ç) KVKK).')}
-    <p><b>2.4. Отзывы, предложения и обращения в поддержку.</b> Сообщение, которое вы отправляете со страницы «Отзывы и предложения» или по электронной почте, выбранная тема, время отправки и ваши контактные данные обрабатываются исключительно для ответа на ваше обращение, устранения технических проблем и улучшения iqra. Сообщение, отправленное со страницы «Отзывы и предложения», сохраняется с идентификатором, связанным с учётной записью, под которой вы вошли, и не является анонимным; Ответственный за обработку данных видит сообщение вместе с отображаемым именем вашей учётной записи. Рекомендуем не включать в сообщение личные сведения.</p>
+    <p><b>2.4. Отзывы, предложения и обращения в поддержку.</b> Сообщение, которое вы отправляете со страницы «Отзывы и предложения» или по электронной почте, выбранная тема, время отправки и ваши контактные данные обрабатываются исключительно для ответа на ваше обращение, устранения технических проблем и улучшения iqra. Сообщение, отправленное со страницы «Отзывы и предложения» в онлайн-версии, сохраняется с идентификатором, связанным с учётной записью, под которой вы вошли, и не является анонимным; Ответственный за обработку данных видит сообщение вместе с отображаемым именем вашей учётной записи. С веб-сайта и из версии, установленной на телефон, вы отправляете сообщение через собственное почтовое приложение; Ответственный за обработку данных видит ваш адрес электронной почты и имя, указанное в письме. Рекомендуем не включать в сообщение личные сведения.</p>
     ${HS('выполнение вашего обращения и законный интерес (ст. 6(1)(b), ст. 6(1)(f) GDPR; ст. 5(2)(f) KVKK).')}
     <p><b>2.5. Технические журналы доступа и безопасности.</b> Для обеспечения безопасной и бесперебойной работы и предотвращения злоупотреблений сервисы, на которых размещено iqra, как и любой веб-сервер, могут в течение короткого времени вести минимальные технические журналы: время подключения, запрошенный файл, тип браузера и IP-адрес. Из этих журналов Ответственный за обработку данных может увидеть самое большее общее число посещений и не пытается по ним кого-либо идентифицировать.</p>
     ${HS('законный интерес в безопасности системы и непрерывности работы сервиса (ст. 6(1)(f) GDPR; ст. 5(2)(f) KVKK).')}

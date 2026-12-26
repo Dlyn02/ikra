@@ -1682,7 +1682,7 @@ const GORUS_TUR = [['oneri', 'Suggestion'], ['hata', 'Error report'], ['meal', '
 let GORUS_GIDIYOR = false, GORUS_IZIN_YOK = false;
 function gorusCiz() {
   const tas = store.get('hol-gorus-taslak') || '', tur = store.get('hol-gorus-tur') || '';
-  $('#p-govde').innerHTML = `<p class="pintro">Write what you think about the translation, the exegesis or the app itself. Every message is read; your corrections and suggestions find their way into later releases. Your message is visible to the owner of the app together with the name on the account you are signed in with.</p>
+  $('#p-govde').innerHTML = `<p class="pintro">Write what you think about the translation, the exegesis or the app itself. Every message is read; your corrections and suggestions find their way into later releases. ${gorusSite() ? "Your message is sent from your own email address; the owner of the app sees that address and can reply to you." : "Your message is visible to the owner of the app together with the name on the account you are signed in with."}</p>
     <section class="pcard" id="gorus-bilgi"></section>
     <form class="gform" id="gorus-form" novalidate>
       <fieldset class="tur-sec"><legend class="setlbl">Topic (optional)</legend><div class="chips">` +
@@ -1690,7 +1690,7 @@ function gorusCiz() {
       <label class="setlbl" for="gorus-metin">Your message</label>
       <textarea class="fld" id="gorus-metin" maxlength="3000" rows="7" placeholder="For example: there is a typo in the exegesis of Al-Kahf 18:10.">${esc(tas)}</textarea>
       <div class="say-sat"><span class="ctx" id="gorus-say">${tas.length} / 3000</span></div>
-      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>Send</span></button>
+      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>${gorusSite() ? "Send by email" : "Send"}</span></button>
       <button class="bsec" type="button" id="gorus-kopya" hidden>${ICON.copy}<span>Copy text</span></button></div>
       <p class="durum" id="gorus-durum" role="status"></p>
     </form>
@@ -1706,6 +1706,7 @@ function gorusNeden() {
 function gorusBilgi() {
   const el = $('#gorus-bilgi'); if (!el) return;
   const gonder = $('#gorus-gonder'), kopya = $('#gorus-kopya');
+  if (gorusSite()) { gonder.hidden = kopya.hidden = false; el.innerHTML = '<p class="ctx">' + "Send by email opens your message, ready to go, in your own email app; when you press Send there, it goes to <a href=\"mailto:rdb02@icloud.com\">rdb02@icloud.com</a>. If no app opens, you can copy the text and write to this address." + '</p>'; return; }
   if (BULUT.durum === 'baslangic' || BULUT.durum === 'baglaniyor') { el.innerHTML = '<p class="ctx">Setting up the connection for sending…</p>'; return; }
   if (BULUT.db && BULUT.uid && !GORUS_IZIN_YOK) {
     gonder.hidden = false; kopya.hidden = true;
@@ -1727,11 +1728,40 @@ async function gorusGecmis(liste) {
     const tur = (GORUS_TUR.find(([k]) => k === x.tur) || [])[1];
     return `<article><small>${esc(zamanYaz(+x.t || 0))}${tur ? ' · ' + esc(tur) : ''}</small><p>${esc(kisalt(x.metin, 400))}</p></article>`; }).join('') : '';
 }
+/* Web sitesinden gönderim: mesaj okurun kendi e-posta uygulamasında hazır açılır; göndermek okurun elindedir.
+   Site e-postanın gönderildiğini bilemez; bu yüzden "iletildi" denmez ve taslak silinmez. */
+const gorusSite = () => !claudeVar() && location.protocol !== 'file:';
+async function gorusEposta(metin) {
+  const konu = (GORUS_TUR.find(([k]) => k === store.get('hol-gorus-tur')) || [])[1];
+  const bas = 'mailto:rdb02@icloud.com?subject=' + encodeURIComponent('iqra' + (konu ? ' · ' + konu : ''));
+  const ek = '\n\n— iqra ' + B.surum + ' · ' + document.documentElement.lang;
+  const govde = x => '&body=' + encodeURIComponent((x + ek).replace(/\r?\n/g, '\r\n'));
+  let adres = bas + govde(metin);
+  const uzun = adres.length > (/Windows/.test(navigator.userAgent) ? 1900 : 8000);   // uzun adresi bazı e-posta uygulamaları keser ya da açmaz
+  if (uzun) {
+    try { await navigator.clipboard.writeText(metin); } catch (e) { panoya(metin, $('#gorus-durum'), ''); return; }
+    adres = bas + govde('');
+  }
+  let acildi = false;
+  const gor = () => { acildi = true; };
+  addEventListener('blur', gor); addEventListener('pagehide', gor); document.addEventListener('visibilitychange', gor);
+  const a = document.createElement('a'); a.href = adres; a.hidden = true; document.body.append(a); a.click(); a.remove();
+  await new Promise(r => setTimeout(r, 2000));
+  removeEventListener('blur', gor); removeEventListener('pagehide', gor); document.removeEventListener('visibilitychange', gor);
+  if (uzun) durumYaz('#gorus-durum', "Your message is too long to be added to the email automatically, so it has been copied. Paste it into the email that opened and send it. If no email opened, write to rdb02@icloud.com.");
+  else if (acildi) durumYaz('#gorus-durum', "Your email app has opened. Your message is delivered once you press Send there.");
+  else durumYaz('#gorus-durum', "No email app opened. You can copy the text and send it to rdb02@icloud.com yourself; your text is still here.", true);
+}
 async function gorusGonder() {
   if (GORUS_GIDIYOR) return;
   const ta = $('#gorus-metin'), btn = $('#gorus-gonder'); if (!ta) return;
   const metin = ta.value.trim();
   if (metin.length < 3) { durumYaz('#gorus-durum', 'Write a few words before sending.', true); ta.focus(); return; }
+  if (gorusSite()) {
+    GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', '');
+    try { await gorusEposta(metin); } finally { GORUS_GIDIYOR = false; btn.disabled = false; }
+    return;
+  }
   GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', 'Sending…');
   await bulutBaslat();
   if (!BULUT.db || !BULUT.uid) {
@@ -1857,7 +1887,7 @@ function gizlilikCiz() {
     <p><b>2.3. Purchase and subscription data.</b> The purchase of iqra, in-app purchases and subscriptions are carried out solely through the payment systems of the Apple App Store or the Google Play Store. Your credit card, bank account or billing details are not collected, seen or stored by the Data Controller.</p>
     <p>The Data Controller processes only limited verification records provided by the store, such as the transaction ID, subscription status, date of purchase and period of validity, solely to verify your entitlement to the digital content you have purchased and to fulfil statutory accounting obligations.</p>
     ${HS('Performance of a contract (GDPR Art. 6(1)(b); KVKK Art. 5(2)(c)) and statutory tax and commercial retention obligations (GDPR Art. 6(1)(c); KVKK Art. 5(2)(ç)).')}
-    <p><b>2.4. Feedback, suggestions and support requests.</b> The message you send from the Feedback and Suggestions page or by email, the topic you choose, the time of sending and your contact details are processed solely to answer your request, to resolve technical problems and to improve iqra. A message sent from the Feedback and Suggestions page is saved with an identity linked to the account you are signed in with and is not anonymous; the Data Controller sees the message together with the display name on your account. We recommend that you do not include private information in your message.</p>
+    <p><b>2.4. Feedback, suggestions and support requests.</b> The message you send from the Feedback and Suggestions page or by email, the topic you choose, the time of sending and your contact details are processed solely to answer your request, to resolve technical problems and to improve iqra. In the online version, a message sent from the Feedback and Suggestions page is saved with an identity linked to the account you are signed in with and is not anonymous; the Data Controller sees the message together with the display name on your account. From the website and from the version installed on a phone, you send your message with your own email app; the Data Controller sees your email address and the name shown in your email. We recommend that you do not include private information in your message.</p>
     ${HS('Fulfilment of your request and legitimate interest (GDPR Art. 6(1)(b), Art. 6(1)(f); KVKK Art. 5(2)(f)).')}
     <p><b>2.5. Technical access and security logs.</b> To ensure secure and uninterrupted operation and to prevent misuse, the services that host iqra may, like every web server, keep minimal technical logs for a short time, such as the time of connection, the requested file, the browser type and the IP address. At most, the Data Controller can see aggregate visit counts from these logs and makes no attempt to identify anyone from them.</p>
     ${HS('Legitimate interest in system security and continuity of service (GDPR Art. 6(1)(f); KVKK Art. 5(2)(f)).')}

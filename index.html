@@ -1668,7 +1668,7 @@ const GORUS_TUR = [['oneri', 'Öneri'], ['hata', 'Hata bildirimi'], ['meal', 'Me
 let GORUS_GIDIYOR = false, GORUS_IZIN_YOK = false;
 function gorusCiz() {
   const tas = store.get('hol-gorus-taslak') || '', tur = store.get('hol-gorus-tur') || '';
-  $('#p-govde').innerHTML = `<p class="pintro">Meal, açıklamalar ya da uygulamanın kendisi hakkında düşündüklerini yaz. Her mesaj okunur; düzeltme ve önerilerin sonraki sürümlere yansır. Mesajın, oturum açtığın hesaptaki adınla birlikte uygulamanın sahibine görünür.</p>
+  $('#p-govde').innerHTML = `<p class="pintro">Meal, açıklamalar ya da uygulamanın kendisi hakkında düşündüklerini yaz. Her mesaj okunur; düzeltme ve önerilerin sonraki sürümlere yansır. ${gorusSite() ? "Mesajın kendi e-posta adresinden gönderilir; uygulamanın sahibi adresini görür ve sana yanıt yazabilir." : "Mesajın, oturum açtığın hesaptaki adınla birlikte uygulamanın sahibine görünür."}</p>
     <section class="pcard" id="gorus-bilgi"></section>
     <form class="gform" id="gorus-form" novalidate>
       <fieldset class="tur-sec"><legend class="setlbl">Konu (isteğe bağlı)</legend><div class="chips">` +
@@ -1676,7 +1676,7 @@ function gorusCiz() {
       <label class="setlbl" for="gorus-metin">Mesajın</label>
       <textarea class="fld" id="gorus-metin" maxlength="3000" rows="7" placeholder="Örneğin: Kehf 10'un açıklamasında bir yazım hatası var.">${esc(tas)}</textarea>
       <div class="say-sat"><span class="ctx" id="gorus-say">${tas.length} / 3000</span></div>
-      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>Gönder</span></button>
+      <div class="btnrow"><button class="bpri" type="submit" id="gorus-gonder">${ICON.gonder}<span>${gorusSite() ? "E-postayla gönder" : "Gönder"}</span></button>
       <button class="bsec" type="button" id="gorus-kopya" hidden>${ICON.copy}<span>Metni kopyala</span></button></div>
       <p class="durum" id="gorus-durum" role="status"></p>
     </form>
@@ -1692,6 +1692,7 @@ function gorusNeden() {
 function gorusBilgi() {
   const el = $('#gorus-bilgi'); if (!el) return;
   const gonder = $('#gorus-gonder'), kopya = $('#gorus-kopya');
+  if (gorusSite()) { gonder.hidden = kopya.hidden = false; el.innerHTML = '<p class="ctx">' + "E-postayla gönder düğmesi, mesajını kendi e-posta uygulamanda hazır olarak açar; oradan Gönder'e basınca <a href=\"mailto:rdb02@icloud.com\">rdb02@icloud.com</a> adresine gider. Uygulama açılmazsa metni kopyalayıp bu adrese yazabilirsin." + '</p>'; return; }
   if (BULUT.durum === 'baslangic' || BULUT.durum === 'baglaniyor') { el.innerHTML = '<p class="ctx">Gönderme bağlantısı kuruluyor…</p>'; return; }
   if (BULUT.db && BULUT.uid && !GORUS_IZIN_YOK) {
     gonder.hidden = false; kopya.hidden = true;
@@ -1713,11 +1714,40 @@ async function gorusGecmis(liste) {
     const tur = (GORUS_TUR.find(([k]) => k === x.tur) || [])[1];
     return `<article><small>${esc(zamanYaz(+x.t || 0))}${tur ? ' · ' + esc(tur) : ''}</small><p>${esc(kisalt(x.metin, 400))}</p></article>`; }).join('') : '';
 }
+/* Web sitesinden gönderim: mesaj okurun kendi e-posta uygulamasında hazır açılır; göndermek okurun elindedir.
+   Site e-postanın gönderildiğini bilemez; bu yüzden "iletildi" denmez ve taslak silinmez. */
+const gorusSite = () => !claudeVar() && location.protocol !== 'file:';
+async function gorusEposta(metin) {
+  const konu = (GORUS_TUR.find(([k]) => k === store.get('hol-gorus-tur')) || [])[1];
+  const bas = 'mailto:rdb02@icloud.com?subject=' + encodeURIComponent('iqra' + (konu ? ' · ' + konu : ''));
+  const ek = '\n\n— iqra ' + B.surum + ' · ' + document.documentElement.lang;
+  const govde = x => '&body=' + encodeURIComponent((x + ek).replace(/\r?\n/g, '\r\n'));
+  let adres = bas + govde(metin);
+  const uzun = adres.length > (/Windows/.test(navigator.userAgent) ? 1900 : 8000);   // uzun adresi bazı e-posta uygulamaları keser ya da açmaz
+  if (uzun) {
+    try { await navigator.clipboard.writeText(metin); } catch (e) { panoya(metin, $('#gorus-durum'), ''); return; }
+    adres = bas + govde('');
+  }
+  let acildi = false;
+  const gor = () => { acildi = true; };
+  addEventListener('blur', gor); addEventListener('pagehide', gor); document.addEventListener('visibilitychange', gor);
+  const a = document.createElement('a'); a.href = adres; a.hidden = true; document.body.append(a); a.click(); a.remove();
+  await new Promise(r => setTimeout(r, 2000));
+  removeEventListener('blur', gor); removeEventListener('pagehide', gor); document.removeEventListener('visibilitychange', gor);
+  if (uzun) durumYaz('#gorus-durum', "Mesajın e-postaya otomatik eklenemeyecek kadar uzun; panoya kopyalandı. Açılan e-postaya yapıştırıp gönder. E-posta açılmadıysa rdb02@icloud.com adresine yazabilirsin.");
+  else if (acildi) durumYaz('#gorus-durum', "E-posta uygulaman açıldı. Mesajın, orada Gönder'e basınca iletilir.");
+  else durumYaz('#gorus-durum', "E-posta uygulaması açılmadı. Metni kopyalayıp rdb02@icloud.com adresine kendin gönderebilirsin; yazdığın metin burada duruyor.", true);
+}
 async function gorusGonder() {
   if (GORUS_GIDIYOR) return;
   const ta = $('#gorus-metin'), btn = $('#gorus-gonder'); if (!ta) return;
   const metin = ta.value.trim();
   if (metin.length < 3) { durumYaz('#gorus-durum', 'Göndermeden önce birkaç kelime yaz.', true); ta.focus(); return; }
+  if (gorusSite()) {
+    GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', '');
+    try { await gorusEposta(metin); } finally { GORUS_GIDIYOR = false; btn.disabled = false; }
+    return;
+  }
   GORUS_GIDIYOR = true; btn.disabled = true; durumYaz('#gorus-durum', 'Gönderiliyor…');
   await bulutBaslat();
   if (!BULUT.db || !BULUT.uid) {
@@ -1841,7 +1871,7 @@ function gizlilikCiz() {
     <p><b>2.3. Satın alma ve abonelik verileri.</b> İkra'nın satın alınması, uygulama içi satın almalar ve abonelikler yalnızca Apple App Store veya Google Play Store ödeme sistemleri üzerinden gerçekleştirilir. Kredi kartı, banka hesabı veya fatura ödeme bilgileriniz Veri Sorumlusu tarafından toplanmaz, görülmez ve saklanmaz.</p>
     <p>Veri Sorumlusu yalnızca satın aldığınız dijital içeriğe erişim yetkinizi doğrulamak ve yasal muhasebe yükümlülüklerini yerine getirmek için, mağaza tarafından sağlanan işlem kimliği, abonelik durumu, satın alma tarihi ve geçerlilik süresi gibi sınırlı doğrulama kayıtlarını işler.</p>
     ${HS('Sözleşmenin ifası (DSGVO m. 6/1-b; KVKK m. 5/2-c) ve yasal vergi ve ticaret saklama yükümlülükleri (DSGVO m. 6/1-c; KVKK m. 5/2-ç).')}
-    <p><b>2.4. Görüş, öneri ve destek talepleri.</b> Görüş ve Öneri sayfasından ya da e-posta ile ilettiğiniz mesaj, seçtiğiniz konu, gönderme zamanı ve iletişim bilgileriniz yalnızca talebinizi yanıtlamak, teknik sorunları gidermek ve İkra'yı geliştirmek amacıyla işlenir. Görüş ve Öneri sayfasından gönderilen mesaj, oturum açtığınız hesaba bağlı bir kimlikle kaydedilir ve anonim değildir; Veri Sorumlusu mesajı hesabınızdaki görünen adınızla birlikte görür. Mesajınıza özel bilgilerinizi yazmamanızı öneririz.</p>
+    <p><b>2.4. Görüş, öneri ve destek talepleri.</b> Görüş ve Öneri sayfasından ya da e-posta ile ilettiğiniz mesaj, seçtiğiniz konu, gönderme zamanı ve iletişim bilgileriniz yalnızca talebinizi yanıtlamak, teknik sorunları gidermek ve İkra'yı geliştirmek amacıyla işlenir. Çevrim içi sürümde Görüş ve Öneri sayfasından gönderilen mesaj, oturum açtığınız hesaba bağlı bir kimlikle kaydedilir ve anonim değildir; Veri Sorumlusu mesajı hesabınızdaki görünen adınızla birlikte görür. Web sitesinden ve telefona kurulan sürümden mesaj, kendi e-posta uygulamanızla gönderilir; Veri Sorumlusu e-posta adresinizi ve e-postanızda görünen adınızı görür. Mesajınıza özel bilgilerinizi yazmamanızı öneririz.</p>
     ${HS('Talebinizin karşılanması ve meşru menfaat (DSGVO m. 6/1-b, m. 6/1-f; KVKK m. 5/2-f).')}
     <p><b>2.5. Teknik erişim ve güvenlik kayıtları.</b> İkra'yı barındıran hizmetler, güvenli ve kesintisiz çalışmayı sağlamak ve kötüye kullanımı önlemek amacıyla, her web sunucusu gibi bağlantı zamanı, istenen dosya, tarayıcı türü ve IP adresi gibi asgari teknik kayıtları kısa süreli olarak tutabilir. Veri Sorumlusu bu kayıtlardan en fazla toplu ziyaret sayılarını görebilir ve bunlarla kimseyi tanımaya çalışmaz.</p>
     ${HS('Sistem güvenliği ve hizmet sürekliliği konusundaki meşru menfaat (DSGVO m. 6/1-f; KVKK m. 5/2-f).')}
