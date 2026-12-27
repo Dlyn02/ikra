@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 15.7 (26 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
+iqra · İkra – Sürüm 15.8 (27 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -25,9 +25,9 @@ Sürüm 15: altıncı dil İspanyolca (es.html, 114 sure, 6 236 ayet: meal, kök
 Sürüm 15.4: Türkçe mealin 6 236 ayeti baştan sona okundu, anlatım bozuklukları ve yanlışlar düzeltildi; tilavetin ses yüksekliği (dB) her ayette özgün kayıtla aynı.
 Sürüm 15.5: Görüş ve Öneri formu web sitesinde mesajı okurun kendi e-posta uygulamasında hazır açar (altı dilde); paylaşım bağlantıları
   altı dilde ana adresi (dlyn02.github.io/ikra) gösterir.
-Sürüm 15.7 (inceleme): Türkçe meal Arapça metin, ayetlerin öncesi ve sonrası, kökler ve ilgili ayetler birlikte değerlendirilerek çalışıldı.
-  Meal ile tefsir ayrı sunulur. Çeviri taslağının bağımsız son okuması ve yayın onayı beklenmektedir.
-  Türkçe okuma seçenekleri ile tilavetin Dengeli ve Özgün düzeyleri eklendi. Diğer dillerin ses düzeni değişmedi.
+Sürüm 15.8 (inceleme): Türkçe meal, kök kavramlar, tefsir, bölüm başlıkları ve önsöz yeniden ele alındı.
+  Meal ayetin Türkçe karşılığını, tefsir ise anlam ilişkilerini ve çeviri tercihlerinin dayanaklarını sunar.
+  Bağımsız son okuma ve yayın onayı beklenmektedir. Türkçe dinleme ekranda okunan bu metni kullanır.
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvamında master, değişken hızlı MP3, ortalama 150 kbps)
   Türkçe sayfada Tilavet, diğer dillerde dinleme düğmesi Arapça kaydı çalar. Okunan ayet işaretlenir.
