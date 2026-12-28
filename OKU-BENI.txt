@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 17.0 (28 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
+iqra · İkra – Sürüm 17.1 (28 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -34,6 +34,7 @@ Sürüm 16.5: 41–50. surelerin (Fussilet – Kâf) Türkçe meali ve tefsiri y
 Sürüm 16.6: 51–70. surelerin (Zâriyât – Meâric) Türkçe meali ve tefsiri yeniden yazıldı, kök açıklamaları yeni metne uyduruldu. Duhân 54'ün meali ve tefsiri, Sâffât 48'in tefsiri güncellendi. Öteki sureler ve öteki diller aynıdır.
 Sürüm 16.7: 71–80. surelerin (Nûh – Abese) Türkçe meali ve tefsiri yeniden yazıldı, kök açıklamaları yeni metne uyduruldu; 1–70 arasında on bir ayetin tefsirinde küçük düzeltme yapıldı. Öteki sureler ve öteki diller aynıdır.
 Sürüm 17.0: Türkçe meal ve tefsir tamamlandı; 114 surenin 6 236 ayeti (Fâtiha – Nâs) yeni metniyle uygulamada. 1–80. sureler, bütün köklerin son denetiminden sonra yeniden aktarıldı; kök açıklamaları yeni metne uyduruldu. Öteki diller ve ses kayıtları aynıdır.
+Sürüm 17.1: güncelleme sırasında eski metin, yeni sürüm tam inene kadar telefonda kalır; inen her dosya denetlenir, değişmeyen yeniden indirilmez. Yarım açılan sayfa kendini onarır. Yazı tipleri uygulamanın içindedir (fontlar/), Google'a istek gitmez. Türkçe metinde anlatım düzeltmeleri yapıldı. sw.js içindeki LISTE, TOPLAM ve OZET satırları her sürümde yeniden üretilir.
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvamında master, değişken hızlı MP3, ortalama 150 kbps)
   "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.

@@ -2,6 +2,19 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>(function(){var M=["Die App wurde nicht vollständig geöffnet", "Die Seite wurde vermutlich unvollständig geladen. Nach der Reparatur bleiben Ihre Notizen, Favoriten und Markierungen erhalten.", "Reparieren und öffnen"],H='';
+/* Açılış bekçisi: ana betik çalışmazsa (yarım inmiş sayfa, beklenmedik hata) boş ekran yerine onarma düğmesi gösterilir; notlara dokunulmaz */
+addEventListener('error',function(e){if(!H&&e&&e.message)H=String(e.message).slice(0,160);});
+function el(t,s,y,k){var e=document.createElement(t);e.style.cssText=s;e.textContent=y;k.appendChild(e);return e;}
+function onar(b){b.disabled=true;var git=function(){location.replace(location.pathname+'?onar='+Date.now()+location.hash);},is=[];setTimeout(git,6000);
+if(navigator.onLine===false)return git();
+try{if(window.caches)is.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return /^holistik-meal-v/.test(k);}).map(function(k){return caches.open(k).then(function(c){return c.keys().then(function(rs){return Promise.all(rs.filter(function(r){return /(\.html|\/)$/.test(new URL(r.url).pathname);}).map(function(r){return c.delete(r);}));});});}));}));
+if(navigator.serviceWorker)is.push(navigator.serviceWorker.getRegistration().then(function(r){return r&&r.unregister();}));}catch(e){}
+Promise.all(is).then(git,git);}
+addEventListener('DOMContentLoaded',function(){if(window.IKRA_ACIK){if(/[?&]onar=/.test(location.search))try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}return;}
+var d=document.createElement('div');d.id='kurtar';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#152659;color:#fff;font:16px/1.5 system-ui,sans-serif';
+el('b','font-size:20px',M[0],d);el('span','max-width:21rem',M[1],d);var b=el('button','margin-top:8px;padding:13px 24px;border:0;border-radius:999px;background:#fff;color:#152659;font:600 16px system-ui,sans-serif',M[2],d);b.type='button';b.onclick=function(){onar(b);};
+if(H)el('small','opacity:.7;max-width:21rem;overflow-wrap:anywhere',H,d);(document.body||document.documentElement).appendChild(d);});})();</script>
 <script>try{localStorage.setItem('iqra-dil','de')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Ein neuer Zugang zum Koran: eine ganzheitliche Übertragung und ein Tafsir aus der Feder künstlicher Intelligenz, der die Zusammenhänge zwischen den Versen erschließt.">
@@ -26,9 +39,19 @@
 <style>:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; font: 14px system-ui, sans-serif; } img { max-width: 100%; } [hidden] { display: none !important; }</style>
 <title>iqra – Sinnübertragung und ganzheitlicher Tafsir des Korans</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="fontlar/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontlar/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fontlar/plex-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Literata';font-style:normal;font-weight:400 700;font-display:swap;src:url(fontlar/literata-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Literata';font-style:italic;font-weight:400 600;font-display:swap;src:url(fontlar/literata-i-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fontlar/plex-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Literata';font-style:normal;font-weight:400 700;font-display:swap;src:url(fontlar/literata-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Literata';font-style:italic;font-weight:400 600;font-display:swap;src:url(fontlar/literata-i-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fontlar/plex-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Literata';font-style:normal;font-weight:400 700;font-display:swap;src:url(fontlar/literata-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Literata';font-style:italic;font-weight:400 600;font-display:swap;src:url(fontlar/literata-i-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+</style>
 <style>
 /* Düzen: ana sayfa lacivert bir kapakla açılır (altın şemse, ad, iki hızlı düğme); altında süzülebilen sıkı sure
    listesi, en altta yüzen Okumaya Devam Et düğmesi durur. Okuma sayfası tek sütundur; üstte ince başlık, altta
@@ -242,6 +265,7 @@ html.ktam-acik, html.ktam-acik body { overflow: hidden; }
   padding: 10px 10px 10px 10px; border-radius: 18px; background: var(--card); color: var(--card-ink); border: 1px solid var(--card-line);
   box-shadow: 0 1px 2px rgba(20, 30, 70, 0.04), 0 10px 20px -16px var(--lift); }
 button.scard { transition: transform 0.08s ease-out, background-color 0.08s; }
+.scard:not(.son) { content-visibility: auto; contain-intrinsic-size: auto 78px; }   /* Sürüm 17.1: ekran dışındaki kart çizilmez, açılış hızlanır */
 button.scard:hover { border-color: var(--accent-line); }
 button.scard:active { transform: scale(0.97); background: var(--accent-soft); }
 .smad { position: relative; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--amber); }
@@ -281,7 +305,7 @@ button.scard:active { transform: scale(0.97); background: var(--accent-soft); }
 
 /* ---------- Yan menü ---------- */
 .drawer { position: fixed; top: 0; bottom: 0; left: 0; z-index: 22; width: min(86vw, 340px); background: var(--surface); color: var(--ink);
-  overflow-y: auto; overscroll-behavior: contain; transform: translateX(-104%); transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow-y: auto; overscroll-behavior: contain; transform: translateX(-104%); transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
   box-shadow: 14px 0 36px var(--lift); display: flex; flex-direction: column; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); touch-action: pan-y; }
 .drawer.open { transform: none; }
 .dhead { position: relative; overflow: hidden; flex-shrink: 0; background: var(--brand-grad); color: var(--brand-ink); display: grid;
@@ -565,7 +589,7 @@ fieldset.tur-sec legend { padding: 0; margin-bottom: 8px; }
 .scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 20; opacity: 0; transition: opacity 0.15s; }
 .scrim.open { opacity: 1; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--surface); color: var(--ink); border-radius: 22px 22px 0 0; max-height: 84%;
-  display: flex; flex-direction: column; box-shadow: 0 -10px 30px rgba(0,0,0,0.18); transform: translateY(105%); transition: transform 0.18s ease-out; }
+  display: flex; flex-direction: column; box-shadow: 0 -10px 30px rgba(0,0,0,0.18); transform: translateY(105%); transition: transform 0.13s ease-out; }
 .sheet.open { transform: none; }
 .sheet-in { max-width: 44rem; width: 100%; margin: 0 auto; display: flex; flex-direction: column; min-height: 0;
   padding-left: max(18px, env(safe-area-inset-left,0px)); padding-right: max(18px, env(safe-area-inset-right,0px)); }
@@ -686,8 +710,8 @@ body.yukl::after { content: ''; position: fixed; top: 0; left: 0; right: 0; heig
 @keyframes yukl { from { background-position: -50% 0; } to { background-position: 150% 0; } }
 @keyframes gir-sag { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
 @keyframes gir-sol { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
-#govde.gir-sag { animation: gir-sag 0.2s ease-out; }
-#govde.gir-sol { animation: gir-sol 0.2s ease-out; }
+#govde.gir-sag { animation: gir-sag 0.12s ease-out; }
+#govde.gir-sol { animation: gir-sol 0.12s ease-out; }
 .bpri:active { filter: brightness(0.92); }
 .bsec:active, .listen:active, .kokbtn:active, .li-btn:active { background: var(--accent-soft); }
 @media (prefers-reduced-motion: reduce) {
@@ -907,29 +931,43 @@ D.kesitler.forEach(k => { let v = null;
     return { bolumler: [], giris: [], mesaj: [], son: '' }; };
 
   ['bolumler', 'giris', 'mesaj', 'son'].forEach(a => Object.defineProperty(k, a, { get: () => yuk()[a], enumerable: true })); });
-const B = {"surum": "17.0", "yapim": "28. Dezember 2026", "pwa": true, "font": "google", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 8, 13, 18, 23, 28, 33, 37, 41, 47, 52, 58, 64, 68, 73, 78, 82, 86, 89, 96, 104, 113, 121, 127, 132, 136, 140, 146, 151, 157, 162, 168, 173, 179, 185, 191, 197, 204, 210, 217, 227, 236, 247, 256, 263, 271, 279, 285, 292, 301, 310, 320, 333, 342, 349, 355, 367, 387, 399, 410, 421, 431, 441, 452, 465, 485], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": ["15.9", "*"]};
+const B = {"surum": "17.1", "yapim": "28. Dezember 2026", "pwa": true, "font": "yerel", "renk": {"acik": "#152659", "koyu": "#0e1530"}, "veri": [0, 8, 13, 18, 23, 28, 33, 37, 41, 47, 52, 58, 64, 68, 73, 78, 82, 86, 89, 96, 104, 113, 121, 127, 132, 136, 140, 146, 151, 157, 162, 168, 173, 179, 185, 191, 197, 204, 210, 217, 227, 236, 247, 256, 263, 271, 279, 285, 292, 301, 310, 320, 333, 342, 349, 355, 367, 387, 399, 410, 421, 431, 441, 452, 465, 485], "studio": true, "ses": ["audio_mcn", "../iqra-ses-mnr1/audio_mcn"], "ses_parca": [6, 18, 37, 114], "ses_klasor": "audio_mcn", "ses_depo": "iqra-ses-mnr", "ses_kes": [], "ses_yeni": ["15.9", "*"]};
 const $ = (s, el = document) => el.querySelector(s);
 let MEAL = null, MEALP = null, ARAP = null;
 const kvHazir = i => !B.veri || !!KVC[D.kesitler[i].id];
-const veriAl = ad => fetch(`veri/de/${ad}.json?v=${B.surum}`).then(r => { if (!r.ok) throw new Error('' + r.status); return r.json(); });
+/* Paket okuma: 40 saniyede bitmeyen istek bırakılır; hemen kopan bağlantı bir kez yeniden denenir; kayıt bozuksa yenisi indirilir */
+async function veriAl(ad) {
+  for (let n = 0, ek = ''; ; n++) {
+    const t0 = Date.now();
+    const kes = window.AbortController ? new AbortController() : null, t = setTimeout(() => { if (kes) kes.abort(); }, 40000);
+    try {
+      const r = await fetch(`veri/de/${ad}.json?v=${B.surum}${ek}`, kes ? { signal: kes.signal } : {});
+      if (!r.ok) throw new Error('' + r.status);
+      return await r.json();
+    } catch (h) {
+      if (n || Date.now() - t0 > 5000 || (!(h instanceof SyntaxError) && !navigator.onLine)) throw h;
+      if (h instanceof SyntaxError) ek = '&yenile=1'; else await new Promise(k => setTimeout(k, 700));
+    } finally { clearTimeout(t); }
+  }
+}
 let YP = null;      // kök kavramların "tüm yerler" listesi (uygulamada veri/y.json)
 const yYukle = () => Y ? Promise.resolve() : YP || (YP = veriAl('y').then(v => { Y = v; }, h => { YP = null; throw h; }));
 function kvYukle(i) {
   const k = D.kesitler[i]; if (!k || kvHazir(i)) return Promise.resolve();
   let g = 0; while (g + 1 < B.veri.length && B.veri[g + 1] <= i) g++;      // kesitin bulunduğu paket (veri/p{g}.json)
-  return KVP[g] || (KVP[g] = veriAl('p' + g).then(o => { Object.assign(KVC, o); setTimeout(() => yYukle().catch(() => {}), 0); }, h => { delete KVP[g]; throw h; }));
+  return KVP[g] || (KVP[g] = veriAl('p' + g).then(o => { if (!o[D.kesitler[B.veri[g]].id]) throw new Error('paket uymuyor'); Object.assign(KVC, o); setTimeout(() => yYukle().catch(() => {}), 0); }, h => { delete KVP[g]; throw h; }));
 }
-const yuklHata = () => toast(location.protocol === 'file:' ? 'Öffnen Sie diese Version über eine HTTPS-Adresse (Netlify / GitHub Pages) oder einen lokalen Server.' : 'Dieser Abschnitt ist noch nicht auf dem Gerät gespeichert. Verbinden Sie sich mit dem Internet und versuchen Sie es erneut.');
+const yuklHata = f => toast(location.protocol === 'file:' ? 'Öffnen Sie diese Version über eine HTTPS-Adresse (Netlify / GitHub Pages) oder einen lokalen Server.' : 'Dieser Abschnitt ist noch nicht auf dem Gerät gespeichert. Verbinden Sie sich mit dem Internet und versuchen Sie es erneut.', 'Erneut versuchen', typeof f === 'function' ? f : null);
 let YUKL_N = 0;
 function hazirla(i, fn) {
   if (kvHazir(i)) return fn();
   YUKL_N++; const t = setTimeout(() => { if (YUKL_N) document.body.classList.add('yukl'); }, 120);
   const bit = () => { if (!--YUKL_N) { clearTimeout(t); document.body.classList.remove('yukl'); } };
-  kvYukle(i).then(() => { bit(); fn(); }, () => { bit(); yuklHata(); });
+  kvYukle(i).then(() => { bit(); fn(); }, () => { bit(); if (!VIEW) showHome(); yuklHata(() => hazirla(i, fn)); });
 }
-const komsular = () => setTimeout(() => [KI + 1, KI - 1].forEach(j => { if (j >= 0 && j < D.kesitler.length) kvYukle(j).catch(() => {}); }), 700);
+const komsular = () => setTimeout(() => [KI + 1, KI - 1].forEach(j => { if (j >= 0 && j < D.kesitler.length) kvYukle(j).catch(() => {}); }), 200);
 function mealYukle() { if (!B.veri || MEAL) return Promise.resolve(); return MEALP || (MEALP = veriAl('meal').then(v => { MEAL = v; }, h => { MEALP = null; throw h; })); }
-const mealSonra = fn => { if (!B.veri || MEAL) return false; mealYukle().then(fn, yuklHata); return true; };
+const mealSonra = fn => { if (!B.veri || MEAL) return false; mealYukle().then(fn, () => yuklHata(() => { if (!mealSonra(fn)) fn(); })); return true; };
 /* Arama bütün kesitleri ister: uygulamada dosyalar sırayla yüklenir, tek dosyalık sürümde bloklar parça parça çözülür */
 function aramaHazir() {
   if (ARAP) return ARAP;
@@ -948,7 +986,7 @@ document.documentElement.lang = 'de';
 const ORTAK_K = new Set(['hol-fs', 'hol-theme', 'hol-hiz', 'hol-ton', 'hol-ios-ses', 'hol-gorus-taslak', 'hol-gorus-tur', 'hol-yon-gorulen', 'hol-tilavet', 'hol-ara', 'hol-til-is', 'hol-til-yeni', 'hol-eq', 'hol-sicak', 'hol-ses-sifir']);
 const SK = k => ORTAK_K.has(k) ? k : String(k).replace(/^hol-/, 'hol-de-');
 const store = { get(k) { try { return localStorage.getItem(SK(k)); } catch (e) { return null; } },
-                set(k, v) { try { localStorage.setItem(SK(k), v); } catch (e) {} },
+                set(k, v) { try { localStorage.setItem(SK(k), v); return true; } catch (e) { return false; } },
                 del(k) { try { localStorage.removeItem(SK(k)); } catch (e) {} } };
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1035,8 +1073,9 @@ function temizle(b, items) {
   }
   return out;
 }
-function yerelOku(b) { let o = null; try { o = JSON.parse(store.get(YEREL[b]) || 'null'); } catch (e) { o = null; } return temizle(b, o); }
-function vKaydet(b) { store.set(YEREL[b], JSON.stringify(V[b])); }
+/* Okunamayan kayıt atılmaz, '-bozuk' adıyla saklanır */
+function yerelOku(b) { let o = null; const ham = store.get(YEREL[b]); try { o = JSON.parse(ham || 'null'); } catch (e) { store.set(YEREL[b] + '-bozuk', ham); o = null; } return temizle(b, o); }
+function vKaydet(b) { return store.set(YEREL[b], JSON.stringify(V[b])); }
 const V = {}; BELGE.forEach(b => { V[b] = yerelOku(b); });
 /* Önceki sürümün favori listesi (hol-fav) bir kez yeni biçime taşınır */
 if (store.get(YEREL.favoriler) === null) {
@@ -1052,7 +1091,8 @@ const canli = b => Object.entries(V[b]).filter(([, x]) => !x.sil);
 const favMi = a => !!(V.favoriler[a] && !V.favoriler[a].sil);
 const notu = a => { const x = V.notlar[a]; return x && !x.sil ? x.m : ''; };
 const isareti = a => { const x = V.isaretler[a]; return x && !x.sil ? x.r : ''; };
-function degisti(b) { vKaydet(b); yansit(b); senkronPlanla(); }
+let DEPO_T = 0;
+function degisti(b) { const oldu = vKaydet(b); yansit(b); senkronPlanla(); if (!oldu && Date.now() - DEPO_T > 20000) { DEPO_T = Date.now(); setTimeout(() => toast('Nicht gespeichert: Der Speicher des Geräts ist voll oder gesperrt.'), 60); } }
 function favDegis(a) { const on = !favMi(a); V.favoriler[a] = on ? { t: Date.now() } : { sil: 1, t: Date.now() }; degisti('favoriler'); return on; }
 function notYaz(a, m) {
   m = String(m || '').trim().slice(0, NOT_MAX);
@@ -1291,10 +1331,11 @@ function git(ki, target) {
 function showHome() {
   if (VIEW === 'reader') SON_OKUMA = buraBilgi(true);
   closeSheet(false); closeDrawer(false); stopSpeech(); hideResume(); ISARET = null;
-  const was = VIEW === 'home'; VIEW = 'home'; SAYFA_PUSH = false;
+  const was = VIEW === 'home', ilk = !VIEW; VIEW = 'home'; SAYFA_PUSH = false;
   document.body.classList.add('v-home'); $('#reader').hidden = true; $('#page').hidden = true; $('#home').hidden = false;
   renderHome(); renderDevam(); tilArayuz();
-  if (!was) { const y = HOME_Y; requestAnimationFrame(() => scrollTo({ top: y })); }
+  if (!was && !ilk) { const y = HOME_Y; requestAnimationFrame(() => scrollTo({ top: y })); }
+  setTimeout(() => { if (VIEW === 'home') kvYukle(DEVAM.ki).catch(() => {}); }, 400);
 }
 function showReader(i) {
   const t = PENDING; PENDING = null;
@@ -1334,7 +1375,7 @@ function showPage(ad) {
 function sayfaCiz() { const s = SAYFALAR[SAYFA_AD]; if (s) s.ciz(); }
 
 /* Ana sayfa: sure kartları, sıralama ve Okumaya Devam Et */
-let HOME_ANAHTAR = '';
+let HOME_ANAHTAR = '', KARTLAR = null, BOLUM_SAY = null;
 const araAnahtar = t => katla(String(t)).replace(/[^a-z0-9]/g, '');
 function renderHome() {
   const mod = store.get('hol-sira') === 'nuzul' ? 'nuzul' : 'mushaf';
@@ -1344,30 +1385,38 @@ function renderHome() {
   if (HOME_ANAHTAR !== mod + '|' + son + '|' + kno) {
     HOME_ANAHTAR = mod + '|' + son + '|' + kno;
     const list = [...D.sureler].sort((a, b) => mod === 'nuzul' ? a.nuzul - b.nuzul : a.no - b.no);
-    $('#sgrid').innerHTML = list.map(s => {
+    if (!BOLUM_SAY) { BOLUM_SAY = {}; D.kesitler.forEach(k => { BOLUM_SAY[k.sure] = (BOLUM_SAY[k.sure] || 0) + 1; }); }
+    const kart = list.map(s => {
       const tur = mod === 'nuzul' ? `${s.tur} · ${s.nuzul}. offenbart` : s.tur, tc = s.tur === 'Mekkanisch' ? ' mekke' : '';
       const mad = `<span class="smad" aria-hidden="true">${ICON.madalyon}<b>${s.no}</b></span>`, veri = ` data-no="${s.no}" data-ara="${araAnahtar(s.ad + ' ' + (s.anlam || '') + ' ' + (s.ara || ''))}"`;
       if (!ILK.has(s.no))
         return `<div class="scard off"${veri}>${mad}<span class="stx"><span class="sad">${esc(s.ad)}</span><span class="sbil">Demnächst</span><span class="stur${tc}">${esc(tur)}</span></span></div>`;
-      const bol = D.kesitler.filter(k => k.sure === s.no).length, sonMu = s.no === son;
+      const bol = BOLUM_SAY[s.no] || 0, sonMu = s.no === son;
       return `<button class="scard${sonMu ? ' son' : ''}" type="button" data-sure="${s.no}"${veri} aria-label="Sure ${s.no}, ${esc(s.ad)}, ${s.ayet} ${s.ayet === 1 ? 'Vers' : 'Verse'}, ${esc(s.tur)}, ${bol} ${bol === 1 ? 'Abschnitt' : 'Abschnitte'}${sonMu ? (kno ? `, zuletzt gelesen bei Vers ${kno}` : ', die zuletzt gelesene Sure') : ''}">` +
         `${mad}<span class="stx"><span class="sad">${esc(s.ad)}</span>${sonMu && kno ? `<span class="sbil kal">Zuletzt bei Vers ${kno}</span>` : `<span class="sbil">${s.ayet} Verse</span>`}<span class="stur${tc}">${esc(tur)}</span></span>` +
         `${sonMu ? `<span class="sson" aria-hidden="true">${ICON.mark}</span>` : ''}</button>`;
-    }).join('');
+    }), izgara = $('#sgrid');
+    if (KARTLAR && KARTLAR.mod === mod && izgara.children.length === kart.length) kart.forEach((x, i) => { if (x !== KARTLAR.kart[i]) izgara.children[i].outerHTML = x; });
+    else izgara.innerHTML = kart.join('');
+    KARTLAR = { mod, kart };
+    adSigdir();
     $('#ozet').textContent = `${HAZIR.length} Suren · ${D.kesitler.length} Abschnitte · ${AYET_TOPLAM.toLocaleString('de-DE')} Verse`;
   }
   sureSuz();
 }
 /* English edition: long transliterated names are scaled to fit their card on one line */
-function adSigdir() {
-  document.querySelectorAll('#home .scard .sad').forEach(s => { s.style.fontSize = ''; const w = s.parentNode.clientWidth, n = s.scrollWidth;
-    if (w && n > w) s.style.fontSize = Math.max(0.64, 1.05 * w / n - 0.004).toFixed(3) + 'rem'; });
+let AD_TUVAL = null;
+function adSigdir() {   /* Sürüm 17.1: genişlik tuvalde ölçülür; kart kart yerleşim hesabı açılışı yavaşlatıyordu */
+  const l = document.querySelectorAll('#home .scard .sad'), w = l.length ? l[0].parentNode.clientWidth : 0; if (!w) return;
+  const st = getComputedStyle(l[0]), kok = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const t = AD_TUVAL || (AD_TUVAL = document.createElement('canvas').getContext('2d')); t.font = `700 ${1.05 * kok}px ${st.fontFamily}`;
+  l.forEach(s => { const n = Math.ceil(t.measureText(s.textContent).width - 0.05), b = n > w ? Math.max(0.64, 1.05 * w / n - 0.004).toFixed(3) + 'rem' : ''; if (s.style.fontSize !== b) s.style.fontSize = b; });
 }
 (function () {
   let gen = -1; const izle = () => { const h = document.getElementById('home'); if (!h || !window.ResizeObserver) return;
     new ResizeObserver(e => { const w = Math.round(e[0].contentRect.width); if (w && w !== gen) { gen = w; adSigdir(); } }).observe(h); };
   if (document.getElementById('home')) izle(); else document.addEventListener('DOMContentLoaded', izle);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(adSigdir);
+  if (document.fonts && document.fonts.load) document.fonts.load('700 17px Literata', 'aşḥЖ').then(adSigdir, () => {});
 })();
 /* Sure arama kutusu: ad (Türkçe harfler olmadan da) ya da numara ile listeyi daraltır */
 function sureSuz() {
@@ -1429,7 +1478,7 @@ function closeDrawer(restore = true) {
   dr.classList.remove('open'); dr.style.transform = ''; $('#btn-menu').setAttribute('aria-expanded', 'false');
   if ($('#sheet').hidden) sc.classList.remove('open');
   const done = () => { if (dr.classList.contains('open')) return; dr.hidden = true; if ($('#sheet').hidden) sc.hidden = true; };
-  if (reduce()) done(); else setTimeout(done, 260);
+  if (reduce()) done(); else setTimeout(done, 190);
   if (restore && drawerTrigger && document.contains(drawerTrigger)) drawerTrigger.focus();
 }
 (function kaydir() {
@@ -3083,7 +3132,7 @@ function closeSheet(restore = true) {
   notTaslakSakla(); AYET = null;
   sh.classList.remove('open'); if ($('#drawer').hidden) sc.classList.remove('open');
   const done = () => { if (sh.classList.contains('open')) return; sh.hidden = true; if ($('#drawer').hidden) sc.hidden = true; };
-  if (reduce()) done(); else setTimeout(done, 240);
+  if (reduce()) done(); else setTimeout(done, 170);
   if (restore && lastTrigger && document.contains(lastTrigger) && lastTrigger.offsetParent !== null) lastTrigger.focus();
 }
 function showKesitler(trigger) {
@@ -3328,6 +3377,7 @@ try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () =
 if (SYN) { sesleriAl(); try { SYN.addEventListener('voiceschanged', sesleriAl); } catch (e) {} }
 applyPrefs();
 route();
+window.IKRA_ACIK = true;
 bulutBaslat();
 let CEV_DURUM = { h: 0, t: B.veri ? B.veri.length : 0 };
 async function cevrimdisiKontrol() {
@@ -3353,7 +3403,8 @@ async function cevrimdisiTamamla(btn) {
       await Promise.all(hedefler.slice(i, i + 3).map(async u => {
         if (c && await c.match(u, { ignoreSearch: true })) { done++; return; }
         const r = await fetch(u + '?v=' + B.surum);
-        if (r.ok && c) await c.put(u, r.clone());
+        if (!r.ok || r.headers.get('x-ikra-eski')) throw new Error('eksik');
+        if (c && !navigator.serviceWorker.controller) await c.put(u, r.clone()); else await r.arrayBuffer();
         done++;
       }));
       const pDone = Math.max(0, done - 2);
@@ -3370,6 +3421,7 @@ async function cevrimdisiTamamla(btn) {
 if (B.pwa && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !claudeVar()) {
   addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(reg => {
+      if (!reg) return;
       let deneme = 0;
       const tetikle = () => {
         const w = navigator.serviceWorker.controller || reg.active;
@@ -3377,7 +3429,16 @@ if (B.pwa && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)
         if (w && navigator.onLine) try { w.postMessage({ type: 'ONBELLEK_TAMAMLA', dil: DIL }); } catch (e) {}
         cevrimdisiKontrol();
       };
-      setTimeout(() => window.requestIdleCallback ? requestIdleCallback(tetikle, { timeout: 4000 }) : tetikle(), 7000);
+      setTimeout(() => window.requestIdleCallback ? requestIdleCallback(tetikle, { timeout: 4000 }) : tetikle(), 4000);
+      let sonBak = Date.now(), sonTam = 0;
+      const surdur = () => {
+        if (document.visibilityState === 'hidden' || !navigator.onLine) return;
+        const an = Date.now();
+        if (CEV_DURUM.h < CEV_DURUM.t && an - sonTam > 15000) { sonTam = an; setTimeout(tetikle, 1200); }
+        if (an - sonBak > 1800000) { sonBak = an; reg.update().catch(() => {}); }
+      };
+      addEventListener('online', surdur); document.addEventListener('visibilitychange', surdur); addEventListener('pageshow', surdur);
+      if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) try { navigator.storage.persist().catch(() => {}); } catch (e) {}
     }).catch(() => {});
     navigator.serviceWorker.addEventListener('message', ev => {
       if (ev.data && ev.data.type === 'CEVRIMDISI_DURUM' && (!ev.data.dil || ev.data.dil === DIL)) {
@@ -3386,7 +3447,7 @@ if (B.pwa && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)
       }
     });
     if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => {
-      GUN_HAZIR = true; const g = document.getElementById('gun-not'); if (g) g.hidden = false;
+      GUN_HAZIR = true; try { navigator.serviceWorker.controller.postMessage({ type: 'ONBELLEK_TAMAMLA', dil: DIL }); } catch (e) {} const g = document.getElementById('gun-not'); if (g) g.hidden = false;
     }, { once: true });
   });
 }
