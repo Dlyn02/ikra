@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 16.2 (28 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
+iqra · İkra – Sürüm 16.3 (28 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -28,6 +28,7 @@ Sürüm 15.5: Görüş ve Öneri formu web sitesinde mesajı okurun kendi e-post
 Sürüm 16.0: İlk on surenin (Fâtiha – Yûnus) Türkçe meali ve tefsiri yeniden yazıldı, kök açıklamaları yeni metne uyduruldu; öteki sureler ve öteki diller aynıdır.
 Sürüm 16.1: 11–20. surelerin (Hûd – Tâhâ) Türkçe meali ve tefsiri yeniden yazıldı, kök açıklamaları yeni metne uyduruldu; Âl-i İmrân 4 ve En'âm 151 düzeltildi. Öteki sureler ve öteki diller aynıdır.
 Sürüm 16.2: 21–30. surelerin (Enbiyâ – Rûm) Türkçe meali ve tefsiri yeniden yazıldı, kök açıklamaları yeni metne uyduruldu. Öteki sureler ve öteki diller aynıdır.
+Sürüm 16.3: Âl-i İmrân 42'nin meali düzeltildi ("âlemlerin kadınları").
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; stüdyo kıvamında master, değişken hızlı MP3, ortalama 150 kbps)
   "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.
