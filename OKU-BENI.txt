@@ -1,4 +1,4 @@
-iqra · İkra – Sürüm 17.3 (29 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
+iqra · İkra – Sürüm 17.4 (29 Aralık 2026) · Türkçe · Deutsch · English · Русский · Français · Español
 
 Bu klasör olduğu gibi bir web sitesidir (Netlify, GitHub Pages ya da başka bir statik barındırma).
 
@@ -37,12 +37,14 @@ Sürüm 17.0: Türkçe meal ve tefsir tamamlandı; 114 surenin 6 236 ayeti (Fât
 Sürüm 17.1: güncelleme sırasında eski metin, yeni sürüm tam inene kadar telefonda kalır; inen her dosya denetlenir, değişmeyen yeniden indirilmez. Yarım açılan sayfa kendini onarır. Yazı tipleri uygulamanın içindedir (fontlar/), Google'a istek gitmez. Türkçe metinde anlatım düzeltmeleri yapıldı. sw.js içindeki LISTE, TOPLAM ve OZET satırları her sürümde yeniden üretilir.
 Sürüm 17.2: İngilizce meal ve tefsir baştan yazıldı; 114 surenin 6 236 ayeti (Al-Fatiha – An-Nas) yeni metniyle uygulamada. İngilizce kök açıklamalarının ve bölüm başlıklarının yeni metinle çelişen yerleri düzeltildi. Türkçede Bakara 25 ile Lokmân 9'un meali, bu ikisiyle Nisâ 107 ve En'âm 74'ün tefsiri düzeltildi. Öteki diller ve ses kayıtları aynıdır.
 Sürüm 17.3: tilavet yenilendi. 6 236 kayıt, okuyuşun özgün sure kayıtlarından yeniden kesildi; sesin iniş çıkışı özgün kayıttaki gibidir. Her sure tek ve sabit bir oranla gürleştirildi, sıkıştırma yoktur. Bakara 283 artık bir kez okunur (önceki kayıtta iki kez geçiyordu). Telefona indirilmiş eski kayıtlar internet varken yenilenir. Meal, tefsir ve arayüz aynıdır.
+Sürüm 17.4: tilavet daha gür. Sakin ayetler, içlerindeki iniş çıkış değişmeden 7 dB'e kadar gürleştirildi (5 664 ayet, ortalama 2 dB). Telefondaki kayıtlar internet varken yenilenir. Meal, tefsir ve arayüz aynıdır.
 
 Sesli okuma: Arapça tilavet (Abdülbasit Abdüssamed, mücevved; değişken hızlı MP3)
   "Dinle" düğmesi surenin Arapça tilavetini ayet ayet çalar; okunan ayetin meali işaretlenir. Meal seslendirmesi yoktur.
   Kayıtların başında kalan önceki ayet yankısı temizlendi, sonraki ayet kırıntısı kesildi.
-  Sürüm 17.3: kaynak, sıkıştırılmamış özgün sure kayıtlarıdır. Sese yalnız iki işlem uygulanır: ayet ayet kesim ve sure başına tek, sabit
-  bir yükseltme (0,5–6 dB; ani tepesi olan 294 ayetin kendi sabit oranı vardır). Yükseltme, en gür yerlerin de aynı oranda yükselebildiği yerde durur; yalnız milisaniyelik tepeler tutulur.
+  Sürüm 17.4: kaynak, sıkıştırılmamış özgün sure kayıtlarıdır. Sese yalnız iki işlem uygulanır: ayet ayet kesim ve her ayete tek, sabit
+  bir yükseltme (0–11 dB). Yükseltme, ayetin en gür yerlerinin de aynı oranda yükselebildiği yerde durur; yalnız milisaniyelik tepeler
+  tutulur. Sakin ayetlerle gür ayetler arasındaki farkın bir kısmı korunur ki sure alçaktan başlayıp yükselsin.
   Ton değiştirilmez, yankı eklenmez, uğultu ya da netlik düzeltmesi yapılmaz. Betik: iqra-mutfak/tools/ses/tilavet_master.py.
   Önceki kayıtlar ses depolarının geçmişinde durur.
   Ses ayarı: Ayarlar › Ses ayarı (Sıcaklık −5…+5, 0 kaydın kendi tonu; Bas, Ses, Tiz; hazır tonlar Düz, Sıcak, Net, Derin);

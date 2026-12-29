@@ -1,4 +1,4 @@
-/* iqra · İkra – Holistik Meal ve Tefsir · Çevrimdışı Servis Çalışanı (PWA) · Sürüm 17.3 (çok dilli)
+/* iqra · İkra – Holistik Meal ve Tefsir · Çevrimdışı Servis Çalışanı (PWA) · Sürüm 17.4 (çok dilli)
    Sağlamlık kuralları (Sürüm 17.1):
    - Eski sürümün kayıtları, yeni sürüm o telefonda tam inene kadar silinmez; ağ yoksa ya da yavaşsa eski metin açılır.
    - İnen her dosya OZET listesindeki parmak iziyle karşılaştırılır; eski, yarım ya da bozuk dosya saklanmaz.
@@ -6,7 +6,7 @@
    - Yeni sayfa doğru inmeden yeni sürüm kurulmaz; telefondaki sürüm çalışmayı sürdürür.
    - audio_xx/ ses kayıtları önbelleğe alınmaz ve servis çalışanından geçmez (iOS aralık istekleri).
    LISTE, TOPLAM ve OZET ozet.py ile üretilir; elle değiştirilmez. */
-const ONBELLEK = 'holistik-meal-v17.3';
+const ONBELLEK = 'holistik-meal-v17.4';
 const SURUM = ONBELLEK.slice(15);
 const DIL_SAYFA = { tr: 'index.html', de: 'de.html', en: 'en.html', ru: 'ru.html', fr: 'fr.html', es: 'es.html' };
 const TUM_SAYFA = ['index.html', 'de.html', 'en.html', 'ru.html', 'fr.html', 'es.html', 'diller.html'];
